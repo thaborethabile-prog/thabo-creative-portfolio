@@ -97,6 +97,17 @@ const projects = [
     tags: ["Brand thinking", "Digital experience", "Product visualisation"],
   },
   {
+    id: "swift-brand",
+    index: "12",
+    category: "Brand identity · Promotional design",
+    title: "Swift — Brand & Promotional Design",
+    description: "A visual brand presentation bringing together the Swift logo, promotional poster designs, signage and supporting brand imagery.",
+    role: "Selected brand and promotional design work presented across logo, advertising and signage applications.",
+    status: "Brand presentation · Swift",
+    className: "project-art project-art--swift-brand",
+    tags: ["Brand identity", "Logo", "Graphic design", "Advertising", "Signage"],
+  },
+  {
     id: "swift-marketplace",
     index: "08",
     category: "E-commerce · Web application",
@@ -176,9 +187,9 @@ export default function Home() {
 
   const visibleProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
-    if (activeFilter === "Brand & digital") return ["swift", "swift-marketplace", "wix-portfolio"].includes(project.id);
+    if (activeFilter === "Brand & digital") return ["swift", "swift-brand", "swift-marketplace", "wix-portfolio"].includes(project.id);
     if (activeFilter === "Film") return ["polihali", "sunjv-polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id);
-    return ["identity", "moscet-campaign"].includes(project.id);
+    return ["identity", "moscet-campaign", "swift-brand"].includes(project.id);
   });
 
   const closeMenu = () => setMenuOpen(false);
@@ -269,7 +280,7 @@ export default function Home() {
 
         <div className="project-grid">
           {visibleProjects.map((project) => (
-            <article className={["identity", "moscet-campaign"].includes(project.id) ? "project-card project-card--clickable" : "project-card"} key={project.id}>
+            <article className={["identity", "moscet-campaign", "swift-brand"].includes(project.id) ? "project-card project-card--clickable" : "project-card"} key={project.id}>
               <div className={project.className}>
                 <span className="art-index">{project.index} / 10</span>
                 {project.id === "swift" && (
@@ -306,6 +317,14 @@ export default function Home() {
                     <span className="moscet-editorial-mark" aria-hidden="true">M.</span>
                   </div>
                 )}
+                {project.id === "swift-brand" && (
+                  <div className="identity-art identity-art--swift-brand" aria-label="Swift brand logo on a clean brand presentation">
+                    <div className="swift-brand-logo-panel">
+                      <img src="/projects/identity-studies/Swift/Swift%20Logo%20blue.png" alt="Swift logo" />
+                    </div>
+                    <span className="swift-brand-card-label">BRAND & PROMOTIONAL DESIGN</span>
+                  </div>
+                )}
                 {project.id === "identity" && (
                   <div className="identity-art identity-art--leo">
                     <img src="/projects/identity-studies/Leo/Mug.png" alt="LEO branded mug mockup" />
@@ -324,7 +343,7 @@ export default function Home() {
                 {project.id === "swift" && <a className="project-live-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">Visit Swift Supply <span>↗</span></a>}
               </div>
               {project.id === "identity" && <a className="project-card-hit-area" href="/identity-studies/leo" aria-label="Open the LEO complete rebrand case study" />}
-              {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}
+              {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}\n              {project.id === "swift-brand" && <a className="project-card-hit-area" href="/identity-studies/swift" aria-label="Open the Swift brand and promotional design case study" />}
             </article>
           ))}
         </div>
