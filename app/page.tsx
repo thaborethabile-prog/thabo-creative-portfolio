@@ -369,7 +369,8 @@ export default function Home() {
 
               </div>
               {project.id === "identity" && <a className="project-card-hit-area" href="/identity-studies/leo" aria-label="Open the LEO complete rebrand case study" />}
-              {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}\n              {project.id === "poster-campaigns" && <a className="project-card-hit-area" href="/posters-and-campaigns" aria-label="Open the posters and promotional campaigns gallery" />}
+              {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}
+              {project.id === "poster-campaigns" && <a className="project-card-hit-area" href="/posters-and-campaigns" aria-label="Open the posters and promotional campaigns gallery" />}
               {project.id === "swift-brand" && <a className="project-card-hit-area" href="/identity-studies/swift" aria-label="Open the Swift brand and promotional design case study" />}
             </article>
           ))}
