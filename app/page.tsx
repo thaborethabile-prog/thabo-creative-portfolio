@@ -181,6 +181,15 @@ const projects = [
 
 const filters = ["All work", "Film", "Brand & digital", "Design"];
 
+const disciplineProjectIds: Record<string, string[]> = {
+  "Videography & animation": ["polihali", "maluti", "moscet", "fashion-ad", "food-ad", "sunjv-polihali"],
+  "3D art & visualisation": ["swift"],
+  "UX/UI design": ["swift", "swift-marketplace", "wix-portfolio"],
+  "Graphic & layout design": ["identity", "moscet-campaign", "swift-brand", "poster-campaigns"],
+  "Marketing & communication": ["moscet", "fashion-ad", "food-ad", "moscet-campaign", "poster-campaigns", "swift-brand"],
+  "Photography & post-production": ["polihali", "maluti", "fashion-ad", "food-ad", "sunjv-polihali"],
+};
+
 const socialLinks = [
   { name: "Behance", href: "https://www.behance.net/ThaboRethabile", className: "social-link--behance" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/thabo-raliile-224a58a7/", className: "social-link--linkedin" },
@@ -209,6 +218,7 @@ export default function Home() {
 
   const visibleProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
+    if (disciplineProjectIds[activeFilter]) return disciplineProjectIds[activeFilter].includes(project.id);
     if (activeFilter === "Brand & digital") return ["swift", "swift-brand", "swift-marketplace", "wix-portfolio"].includes(project.id);
     if (activeFilter === "Film") return ["polihali", "sunjv-polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id);
     return ["identity", "moscet-campaign", "swift-brand", "poster-campaigns"].includes(project.id);
@@ -419,12 +429,21 @@ export default function Home() {
         </div>
         <div className="discipline-list">
           {disciplines.map((item) => (
-            <div className="discipline-row" key={item.number}>
+            <button
+              className="discipline-row discipline-row--interactive"
+              type="button"
+              key={item.number}
+              onClick={() => {
+                setActiveFilter(item.title);
+                document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              aria-label={`Show work related to ${item.title}`}
+            >
               <span className="discipline-number">{item.number}</span>
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
               <span className="discipline-plus">↗</span>
-            </div>
+            </button>
           ))}
         </div>
       </section>
