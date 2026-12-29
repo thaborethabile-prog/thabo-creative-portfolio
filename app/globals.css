@@ -874,3 +874,10 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
 .cv-card-bottom{padding-top:12px;border-top:1px solid rgba(239,240,224,.22)}
 .cv-card-bottom b{font-weight:500;color:#d4e99b}
 @media(max-width:700px){.cv-card-top,.cv-card-bottom{font-size:5px}.cv-card-index{font-size:clamp(55px,15vw,95px)}.cv-card-main strong{font-size:clamp(27px,7vw,39px)}.cv-card-main p{font-size:7px}.cv-card-main small{font-size:5px}}
+
+
+/* Make capability rows act as project filters. */
+.discipline-row--interactive{width:100%;padding:0;text-align:left;color:inherit;background:transparent;font:inherit;cursor:pointer}
+.discipline-row--interactive:focus-visible{outline:1px solid var(--acid);outline-offset:4px}
+.discipline-row--interactive:hover .discipline-plus{color:var(--acid);transform:translate(3px,-3px)}
+.discipline-plus{transition:color .2s ease,transform .2s ease}
