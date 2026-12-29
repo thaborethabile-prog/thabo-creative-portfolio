@@ -299,9 +299,9 @@ export default function Home() {
                       <img className="moscet-card-artwork" src="/projects/identity-studies/Moscet/New%20geyzer%20flyer.jpg" alt="Moscet solar geyser promotional campaign artwork" />
                     </div>
                     <div className="moscet-editorial-copy">
-                      <span>LESOTHO · RENEWABLE ENERGY</span>
-                      <strong>Powering<br />a brighter<br /><em>tomorrow.</em></strong>
-                      <small>CAMPAIGN DESIGN / 2026</small>
+                      <span className="moscet-editorial-kicker">RENEWABLE ENERGY <i /> LESOTHO</span>
+                      <strong>A brighter<br />energy<br /><em>future.</em></strong>
+                      <small>WEEKLY SOCIAL CAMPAIGN</small>
                     </div>
                     <span className="moscet-editorial-mark" aria-hidden="true">M.</span>
                   </div>
