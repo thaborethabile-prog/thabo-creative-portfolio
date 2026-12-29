@@ -288,3 +288,75 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
 .brand-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
 .site-footer .brand-logo{width:120px;height:42px}
 @media(max-width:800px){.site-header .brand-logo{width:132px;height:48px}}
+
+
+/* Consistent, responsive project thumbnails across desktop and mobile. */
+.project-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:48px 24px;
+}
+.project-card{min-width:0}
+.project-card:nth-child(3n){grid-column:auto}
+.project-art,
+.project-card:nth-child(3n) .project-art{
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 10;
+  min-height:0;
+  border-radius:3px;
+  background:#1b1c18;
+}
+.swift-live-preview{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:#e9e7df;
+  isolation:isolate;
+}
+.swift-live-preview iframe{
+  position:absolute;
+  inset:0 auto auto 0;
+  display:block;
+  width:200%;
+  height:200%;
+  border:0;
+  transform:scale(.5);
+  transform-origin:top left;
+  pointer-events:none;
+  background:#f5f3ee;
+}
+.swift-live-preview::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:24%;
+  background:linear-gradient(transparent,rgba(12,14,12,.16));
+  pointer-events:none;
+}
+.swift-preview-link{
+  right:14px;
+  bottom:14px;
+  padding:10px 13px;
+  border-radius:2px;
+  box-shadow:0 5px 18px rgba(0,0,0,.2);
+  transition:transform .2s ease,background .2s ease;
+}
+.swift-preview-link:hover{transform:translateY(-2px);background:#252a20}
+@media(max-width:800px){
+  .project-grid{grid-template-columns:1fr;gap:38px}
+  .project-card:nth-child(3n){grid-column:auto}
+  .project-art,
+  .project-card:nth-child(3n) .project-art{
+    aspect-ratio:16 / 10;
+    height:auto;
+  }
+  .swift-live-preview iframe{width:200%;height:200%}
+  .swift-preview-link{right:11px;bottom:11px;padding:10px 12px}
+}
+@media(max-width:430px){
+  .project-grid{gap:32px}
+  .project-art,
+  .project-card:nth-child(3n) .project-art{aspect-ratio:16 / 10;height:auto}
+  .swift-preview-link{font-size:8px;right:9px;bottom:9px}
+}
