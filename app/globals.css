@@ -430,3 +430,11 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   .social-icon{width:20px;height:20px;flex-basis:20px}
   .social-icon svg{width:19px;height:19px}
 }
+
+
+/* Compact social shortcuts in the homepage hero. */
+.hero-social-links{display:flex;align-items:center;gap:9px;margin-top:22px}
+.hero-social-link{display:grid;place-items:center;width:37px;height:37px;border:1px solid rgba(240,238,232,.28);border-radius:50%;color:#d8d5cc;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.hero-social-link svg{display:block;width:17px;height:17px}
+.hero-social-link:hover{background:var(--acid);border-color:var(--acid);color:#171812;transform:translateY(-2px)}
+@media(max-width:800px){.hero-social-links{margin-top:18px;gap:8px}.hero-social-link{width:35px;height:35px}}
