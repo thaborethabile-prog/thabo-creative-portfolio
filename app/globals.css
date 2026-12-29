@@ -281,3 +281,10 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   }
   .hero-copy{height:auto;padding:0}
 }
+
+
+/* Animated portfolio logo */
+.brand-logo{display:inline-flex;align-items:center;justify-content:flex-start;width:150px;height:54px;overflow:hidden;letter-spacing:normal}
+.brand-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.site-footer .brand-logo{width:120px;height:42px}
+@media(max-width:800px){.site-header .brand-logo{width:132px;height:48px}}
