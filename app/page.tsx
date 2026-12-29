@@ -143,6 +143,17 @@ const projects = [
     tags: ["Graphic design", "Social media", "Advertising", "Renewable energy", "Campaign design"],
   },
   {
+    id: "poster-campaigns",
+    index: "13",
+    category: "Event posters · Promotional campaigns",
+    title: "Posters & Promotional Campaigns",
+    description: "A selection of standalone event posters, promotional flyers and campaign artwork spanning different subjects and audiences.",
+    role: "Poster and promotional design. Individual pieces are presented as a curated collection.",
+    status: "Selected graphic design work",
+    className: "project-art project-art--poster-campaigns",
+    tags: ["Graphic design", "Poster design", "Event promotion", "Advertising", "Campaigns"],
+  },
+  {
     id: "wix-portfolio",
     index: "11",
     category: "Personal website · Brand experience",
@@ -189,7 +200,7 @@ export default function Home() {
     if (activeFilter === "All work") return true;
     if (activeFilter === "Brand & digital") return ["swift", "swift-brand", "swift-marketplace", "wix-portfolio"].includes(project.id);
     if (activeFilter === "Film") return ["polihali", "sunjv-polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id);
-    return ["identity", "moscet-campaign", "swift-brand"].includes(project.id);
+    return ["identity", "moscet-campaign", "swift-brand", "poster-campaigns"].includes(project.id);
   });
 
   const closeMenu = () => setMenuOpen(false);
@@ -280,7 +291,7 @@ export default function Home() {
 
         <div className="project-grid">
           {visibleProjects.map((project) => (
-            <article className={["identity", "moscet-campaign", "swift-brand"].includes(project.id) ? "project-card project-card--clickable" : "project-card"} key={project.id}>
+            <article className={["identity", "moscet-campaign", "swift-brand", "poster-campaigns"].includes(project.id) ? "project-card project-card--clickable" : "project-card"} key={project.id}>
               <div className={project.className}>
                 <span className="art-index">{project.index} / 10</span>
                 {project.id === "swift" && (
@@ -330,6 +341,17 @@ export default function Home() {
                     <div className="swift-brand-card-bottom"><span>IDENTITY / CAMPAIGN / SIGNAGE</span><b>SWIFT</b></div>
                   </div>
                 )}
+                {project.id === "poster-campaigns" && (
+                  <div className="identity-art identity-art--poster-campaigns" aria-label="Selection of event posters and promotional campaign artwork">
+                    <div className="poster-campaigns-heading"><span>SELECTED GRAPHIC WORK</span><b>POSTERS<br /><em>& CAMPAIGNS</em></b></div>
+                    <div className="poster-campaigns-stage">
+                      <img className="poster-campaigns-main" src="/projects/posters-and-campaigns/Infaith%20flyer%20design%20by%20Thabo%20Raliile.jpg" alt="Infaith event flyer design" />
+                      <img className="poster-campaigns-left" src="/projects/posters-and-campaigns/All%20Black%20Shandis%203.jpg" alt="All Black Shandis event poster" />
+                      <img className="poster-campaigns-right" src="/projects/posters-and-campaigns/youth%20chillas.jpg" alt="Youth Chillas event poster" />
+                    </div>
+                    <div className="poster-campaigns-footer"><span>EVENTS / PROMOTION / VISUAL DESIGN</span><b>13 — 13</b></div>
+                  </div>
+                )}
                 {project.id === "identity" && (
                   <div className="identity-art identity-art--leo">
                     <img src="/projects/identity-studies/Leo/Mug.png" alt="LEO branded mug mockup" />
@@ -348,7 +370,8 @@ export default function Home() {
                 {project.id === "swift" && <a className="project-live-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">Visit Swift Supply <span>↗</span></a>}
               </div>
               {project.id === "identity" && <a className="project-card-hit-area" href="/identity-studies/leo" aria-label="Open the LEO complete rebrand case study" />}
-              {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}\n              {project.id === "swift-brand" && <a className="project-card-hit-area" href="/identity-studies/swift" aria-label="Open the Swift brand and promotional design case study" />}
+              {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}\n              {project.id === "poster-campaigns" && <a className="project-card-hit-area" href="/posters-and-campaigns" aria-label="Open the posters and promotional campaigns gallery" />}
+              {project.id === "swift-brand" && <a className="project-card-hit-area" href="/identity-studies/swift" aria-label="Open the Swift brand and promotional design case study" />}
             </article>
           ))}
         </div>
