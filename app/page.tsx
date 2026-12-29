@@ -4,28 +4,52 @@ import { useState } from "react";
 import InteractiveModel from "@/components/InteractiveModel";
 
 const disciplines = [
-  { number: "01", title: "Photography", detail: "People · Places · Products · Events" },
-  { number: "02", title: "Videography & film", detail: "Interviews · Documentaries · Promotional stories" },
-  { number: "03", title: "Editing & post-production", detail: "Visual sequencing · Sound · Finishing" },
-  { number: "04", title: "Graphic & brand design", detail: "Visual identity · Layout · Campaign materials" },
-  { number: "05", title: "Marketing communication", detail: "Content planning · Clear messaging · Brand consistency" },
-  { number: "06", title: "Digital experiences", detail: "Web design · Interactive ideas · 3D exploration" },
+  { number: "01", title: "Videography & film", detail: "Footage capture · Documentary · Promotional storytelling" },
+  { number: "02", title: "Video editing & post-production", detail: "Editing · Visual sequencing · Final delivery" },
+  { number: "03", title: "Audio & voiceover production", detail: "Audio creation · Voiceover · Soundtrack" },
+  { number: "04", title: "Photography", detail: "People · Places · Products · Events" },
+  { number: "05", title: "Marketing & visual communication", detail: "Audience-focused content · Clear messaging · Brand consistency" },
+  { number: "06", title: "Graphic design & digital experiences", detail: "Visual identity · Layout · Web and interactive concepts" },
 ];
 
 const projects = [
   {
-    id: "swift",
+    id: "polihali",
     index: "01",
+    category: "Corporate documentary · Infrastructure in Lesotho",
+    title: "The Light That Mends the Canyon",
+    description: "A corporate documentary for Sinohydro, showcasing its contribution to Lesotho through the Metolong Dam, Polihali Dam and the A2 Main South 1 road connecting Maseru and Mafeteng.",
+    role: "My role: Shot the footage, edited the film, and created the audio, voiceover and soundtrack.",
+    status: "Featured film · Sinohydro",
+    className: "project-art project-art--film",
+    videoUrl: "/videos/Adobe%20Express%20-%20Adobe%20Express%20-%20The%20Light%20That%20Mends%20the%20Canyon-English%20version%20(1).mp4",
+    tags: ["Videography", "Video editing", "Audio production", "Voiceover", "Sinohydro"],
+  },
+  {
+    id: "maluti",
+    index: "02",
+    category: "Promotional film · Agriculture & trade",
+    title: "Maluti Wool & Mohair",
+    description: "A promotional film for Maluti Wool & Mohair Centre, based in Masianokeng, Maseru. The story celebrates Lesotho’s wool and mohair industry and the company’s role in helping local farmers trade their natural fibres.",
+    role: "My role: Shot the footage, edited the film, and created the audio, voiceover and soundtrack.",
+    status: "Promotional film · Maluti Wool & Mohair Centre",
+    className: "project-art project-art--film",
+    videoUrl: "/videos/Adobe%20Express%20-%20MW%26MH%20full%20video%20render%202.mp4",
+    tags: ["Promotional video", "Videography", "Editing", "Audio production", "Lesotho"],
+  },
+  {
+    id: "swift",
+    index: "03",
     category: "Brand & digital experience",
     title: "Swift Supply",
-    description: "A live B2B branding studio where businesses can preview custom merchandise, personalise a ceramic mug in 3D, and request bulk quotes. The experience brings product customisation and brand presentation together.",
+    description: "A B2B branding studio concept where businesses can preview custom merchandise, personalise a ceramic mug in 3D and request bulk quotes. It brings product customisation and brand presentation into one digital experience.",
     status: "Live website · Product experience in development",
     className: "project-art project-art--swift",
     tags: ["Brand thinking", "Digital experience", "Product visualisation"],
   },
   {
     id: "swift-marketplace",
-    index: "02",
+    index: "04",
     category: "E-commerce · Web application",
     title: "Swift Marketplace",
     description: "A Lesotho-focused online marketplace concept bringing independent sellers, product discovery and shopping into one digital experience.",
@@ -36,42 +60,8 @@ const projects = [
     tags: ["Web application", "E-commerce", "Digital product"],
   },
   {
-    id: "wix-portfolio",
-    index: "03",
-    category: "Personal website · Brand experience",
-    title: "Thabo Raliile — Creative & Brand Portfolio",
-    description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
-    status: "Published website · Earlier portfolio",
-    className: "project-art project-art--web",
-    previewUrl: "https://thaborethabile.wixsite.com/website",
-    previewTitle: "Thabo Raliile Wix portfolio homepage",
-    tags: ["Website design", "Personal branding", "Portfolio"],
-  },
-  {
-    id: "polihali",
-    index: "04",
-    category: "Documentary film · Infrastructure in Lesotho",
-    title: "The Light That Mends the Canyon",
-    description: "A film created for Sinohydro, where I currently work, showcasing the company's contribution to Lesotho through the Metolong Dam, Polihali Dam and the A2 Main South 1 road connecting Maseru and Mafeteng.",
-    status: "Latest work · Video feature",
-    className: "project-art project-art--film",
-    videoUrl: "/videos/Adobe%20Express%20-%20Adobe%20Express%20-%20The%20Light%20That%20Mends%20the%20Canyon-English%20version%20(1).mp4",
-    tags: ["Videography", "Documentary storytelling", "Sinohydro", "Lesotho"],
-  },
-  {
-    id: "maluti",
-    index: "05",
-    category: "Promotional film · Agriculture & trade",
-    title: "Maluti Wool & Mohair",
-    description: "A promotional film celebrating the people and trade behind Lesotho’s wool and mohair industry. Based in Masianokeng, Maseru, Maluti Wool & Mohair Centre connects local farmers with the wool and mohair market, helping bring their natural fibres into the wider trading chain. The story centres the farmers, their work and the value of an industry rooted in Lesotho’s highlands.",
-    status: "Promotional film · Maluti Wool & Mohair Centre",
-    className: "project-art project-art--film",
-    videoUrl: "/videos/Adobe%20Express%20-%20MW%26MH%20full%20video%20render%202.mp4",
-    tags: ["Promotional video", "Agriculture", "Wool & mohair", "Lesotho"],
-  },
-  {
     id: "identity",
-    index: "03",
+    index: "05",
     category: "Graphic & visual identity",
     title: "Identity studies",
     description: "A collection in progress exploring visual identity, typography and promotional design through selected creative studies.",
@@ -79,9 +69,21 @@ const projects = [
     className: "project-art project-art--identity",
     tags: ["Graphic design", "Typography", "Visual systems"],
   },
+  {
+    id: "wix-portfolio",
+    index: "06",
+    category: "Personal website · Brand experience",
+    title: "Earlier creative portfolio",
+    description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
+    status: "Published website · Earlier portfolio",
+    className: "project-art project-art--web",
+    previewUrl: "https://thaborethabile.wixsite.com/website",
+    previewTitle: "Thabo Raliile Wix portfolio homepage",
+    tags: ["Website design", "Personal branding", "Portfolio"],
+  },
 ];
 
-const filters = ["All work", "Brand & digital", "Film", "Design"];
+const filters = ["All work", "Film", "Brand & digital", "Design"];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -123,14 +125,14 @@ export default function Home() {
         <div className="hero-grain" />
         <div className="hero-visual"><InteractiveModel /></div>
         <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> CREATIVE PORTFOLIO · MASERU, LESOTHO</p>
-          <h1>Ideas made<br /><em>visible.</em></h1>
+          <p className="eyebrow"><span className="status-dot" /> MARKETING & COMMUNICATIONS · MASERU, LESOTHO</p>
+          <h1>Stories worth<br /><em>seeing.</em></h1>
           <div className="hero-bottom">
             <div className="hero-intro-wrap">
-              <p className="hero-intro">I’m Thabo Raliile. I create visual content and digital experiences that help people understand, connect with and remember ideas.</p>
+              <p className="hero-intro">I’m Thabo Raliile. I produce visual stories for organisations — from shooting footage to editing the film and creating its audio, voiceover and soundtrack. I also work across photography, design and digital experiences.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#work">Explore my work <span>↓</span></a>
-                <a className="button button-quiet" href="#contact">Let’s talk <span>↗</span></a>
+                <a className="button button-quiet" href="#contact">Contact me <span>↗</span></a>
               </div>
             </div>
             <a className="circle-link" href="#work" aria-label="Explore selected work"><span>↓</span></a>
@@ -153,10 +155,10 @@ export default function Home() {
       <section className="section work-section" id="work">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">SELECTED PROJECTS & CREATIVE EXPLORATIONS</p>
+            <p className="eyebrow">SELECTED CREATIVE & COMMUNICATION WORK</p>
             <h2>Work that tells<br /><em>a story.</em></h2>
           </div>
-          <p className="section-aside">A developing portfolio across visual storytelling, brand communication and digital creativity.</p>
+          <p className="section-aside">Video production, visual storytelling and digital work — with my contribution clearly identified in each project.</p>
         </div>
 
         <div className="filter-row" role="group" aria-label="Filter projects">
@@ -177,7 +179,7 @@ export default function Home() {
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <div className={project.className}>
-                <span className="art-index">{project.index} / {project.id === "swift" || project.id === "swift-marketplace" || project.id === "wix-portfolio" ? "05" : "03"}</span>
+                <span className="art-index">{project.index} / 06</span>
                 {project.id === "swift" && (
                   <div className="swift-live-preview">
                     <iframe src="https://swift-supply.vercel.app/" title="Live preview of the Swift Supply homepage" loading="lazy" tabIndex={-1} aria-hidden="true" />
@@ -212,13 +214,13 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="work-note">This is the portfolio structure. Project artwork, photography, video and detailed case studies will be added in the next content-curation stage. Concept work and work in progress will be clearly identified.</p>
+        <p className="work-note">Selected films are presented with their production credits. The next stage will add dedicated case studies, original still photography and supporting project material. Concept work and projects still in development are identified clearly.</p>
       </section>
 
       <section className="manifesto" id="about">
-        <div className="manifesto-label"><span className="status-dot" /> THE THINKING BEHIND THE WORK</div>
+        <div className="manifesto-label"><span className="status-dot" /> ABOUT MY CREATIVE PRACTICE</div>
         <div className="manifesto-content">
-          <h2>Creative work<br />is more than<br /><em>what you see.</em></h2>
+          <h2>I shape the story<br />from the first frame<br /><em>to the final sound.</em></h2>
           <div className="manifesto-detail">
             <p>Good communication starts with understanding the message, the audience and the purpose. I approach each project by looking for the clearest and most engaging way to bring those pieces together.</p>
             <p>That might mean capturing a real moment, shaping a story through film, building a visual identity or creating a digital experience. The aim is always to make the message meaningful and easy to connect with.</p>
@@ -231,10 +233,10 @@ export default function Home() {
       <section className="section capabilities-section" id="capabilities">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">CREATIVE & COMMUNICATION PRACTICE</p>
-            <h2>One message.<br /><em>Many ways to tell it.</em></h2>
+            <p className="eyebrow">PRODUCTION & COMMUNICATION SKILLS</p>
+            <h2>From the first frame.<br /><em>To the final edit.</em></h2>
           </div>
-          <p className="section-aside">A cross-disciplinary approach to helping organisations communicate clearly and connect with people.</p>
+          <p className="section-aside">Practical creative capabilities spanning video, audio, photography, design and digital communication.</p>
         </div>
         <div className="discipline-list">
           {disciplines.map((item) => (
@@ -249,13 +251,13 @@ export default function Home() {
       </section>
 
       <section className="contact-section" id="contact">
-        <div className="contact-topline"><span>LET’S CREATE SOMETHING MEANINGFUL</span><span>MASERU, LESOTHO · 2026</span></div>
-        <h2>Have a story<br /><em>worth sharing?</em></h2>
-        <p className="contact-lead">I’m open to conversations about marketing and communication opportunities, creative collaborations and selected freelance projects.</p>
+        <div className="contact-topline"><span>AVAILABLE FOR CREATIVE & COMMUNICATION OPPORTUNITIES</span><span>MASERU, LESOTHO · 2026</span></div>
+        <h2>Let’s make<br /><em>it matter.</em></h2>
+        <p className="contact-lead">I’m open to marketing and communications opportunities, video and content production work, and selected creative collaborations.</p>
         <a className="contact-email" href="mailto:thaborethabile@gmail.com">thaborethabile@gmail.com <span>↗</span></a>
         <div className="contact-bottom">
           <p>For opportunities, project enquiries or a conversation about creative work, get in touch.</p>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
+          <a href="mailto:thaborethabile@gmail.com">EMAIL ME ↗</a>
         </div>
       </section>
 
