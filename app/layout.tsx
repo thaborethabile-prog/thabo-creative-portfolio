@@ -5,7 +5,6 @@ export const metadata: Metadata = {
   title: "Thabo Raliile — Creative Portfolio",
   description:
     "The portfolio of Thabo Raliile — a multidisciplinary creative working across visual storytelling, brand design, digital experiences and 3D.",
-  metadataBase: new URL("https://thabo-creative-portfolio.vercel.app"),
   openGraph: {
     title: "Thabo Raliile — Creative Portfolio",
     description:

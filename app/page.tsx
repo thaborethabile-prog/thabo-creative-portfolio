@@ -150,7 +150,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="work-note">Project visuals above are typographic placeholders for the first build. Original project imagery and verified case-study details will replace them as the portfolio is curated.</p>
+        <p className="work-note">Project visuals above are typographic placeholders for the first build. They are not final project artwork. Original imagery and verified case-study details will replace them as the portfolio is curated.</p>
       </section>
 
       <section className="manifesto" id="about">
@@ -198,7 +198,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <a className="wordmark" href="#home">TR<span className="wordmark-dot">.</span></a>
-        <span>© 2026 THABO RALIiLE</span>
+        <span>© 2026 THABO RALIILE</span>
         <span>MADE WITH INTENTION IN LESOTHO</span>
         <a href="#home">BACK TO TOP ↑</a>
       </footer>
