@@ -247,3 +247,37 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
     min-height:640px;
   }
 }
+
+
+/* Mobile hero: let the content determine the section height instead of reserving a tall viewport. */
+@media(max-width:800px){
+  .hero{
+    height:auto;
+    min-height:0;
+    padding:clamp(290px, 78vw, 350px) 7vw 34px;
+  }
+  .hero-visual{
+    top:0;
+    right:-13vw;
+    width:108vw;
+    height:clamp(270px, 72vw, 330px);
+  }
+  .hero-copy{
+    height:auto;
+    justify-content:flex-start;
+    padding:0;
+  }
+}
+@media(max-width:480px){
+  .hero{
+    min-height:0;
+    padding:clamp(270px, 76vw, 320px) 7vw 30px;
+  }
+  .hero-visual{
+    top:0;
+    right:-13vw;
+    width:112vw;
+    height:clamp(250px, 70vw, 300px);
+  }
+  .hero-copy{height:auto;padding:0}
+}
