@@ -294,9 +294,10 @@ export default function Home() {
                   </div>
                 )}
                 {project.id === "moscet-campaign" && (
-                  <div className="identity-art identity-art--moscet">
-                    <img src="/projects/identity-studies/Moscet/New%20geyzer%20flyer.jpg" alt="Moscet renewable energy promotional flyer" />
-                    <div><span>RENEWABLE ENERGY</span><small>SOCIAL MEDIA CAMPAIGN · LESOTHO</small><b>VIEW CASE STUDY ↗</b></div>
+                  <div className="identity-art identity-art--moscet" aria-label="Layered preview of the Moscet renewable energy campaign posters">
+                    <img className="moscet-poster moscet-poster--back moscet-poster--back-left" src="/projects/identity-studies/Moscet/Renewable%20energy%20100.jpg" alt="" aria-hidden="true" />
+                    <img className="moscet-poster moscet-poster--back moscet-poster--back-right" src="/projects/identity-studies/Moscet/Renewable%20energy%20105.jpg" alt="" aria-hidden="true" />
+                    <img className="moscet-poster moscet-poster--front" src="/projects/identity-studies/Moscet/New%20geyzer%20flyer.jpg" alt="Moscet renewable energy promotional flyer" />
                   </div>
                 )}
                 {project.id === "identity" && (
