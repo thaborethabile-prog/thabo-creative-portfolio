@@ -845,3 +845,13 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
  .poster-campaigns-left{left:4%}
  .poster-campaigns-right{right:4%}
 }
+
+
+/* Posters and campaigns case-study gallery */
+.posters-case-hero{background:linear-gradient(135deg,#ecefe8,#dce4dc)}
+.posters-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.posters-gallery-image{aspect-ratio:3/4;background:#e8e9e5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.posters-gallery-image img{width:100%;height:100%;object-fit:contain}
+.posters-gallery-card figcaption{padding-top:12px}
+@media(max-width:900px){.posters-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.posters-gallery-grid{grid-template-columns:1fr}.posters-gallery-image{aspect-ratio:4/5}}
