@@ -121,8 +121,19 @@ const projects = [
     tags: ["Brand strategy", "Visual identity", "Merchandise", "Graphic design", "Mockups"],
   },
   {
-    id: "wix-portfolio",
+    id: "moscet-campaign",
     index: "10",
+    category: "Social media campaign · Renewable energy",
+    title: "Moscet — Renewable Energy Campaign",
+    description: "A series of weekly promotional social media adverts created to market renewable energy technologies sold by Moscet, a renewable energy company based in Lesotho.",
+    role: "Weekly promotional campaign artwork for social media product marketing.",
+    status: "Promotional design series · Moscet · Lesotho",
+    className: "project-art project-art--moscet",
+    tags: ["Graphic design", "Social media", "Advertising", "Renewable energy", "Campaign design"],
+  },
+  {
+    id: "wix-portfolio",
+    index: "11",
     category: "Personal website · Brand experience",
     title: "Earlier creative portfolio",
     description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
@@ -167,7 +178,7 @@ export default function Home() {
     if (activeFilter === "All work") return true;
     if (activeFilter === "Brand & digital") return ["swift", "swift-marketplace", "wix-portfolio"].includes(project.id);
     if (activeFilter === "Film") return ["polihali", "sunjv-polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id);
-    return project.id === "identity";
+    return ["identity", "moscet-campaign"].includes(project.id);
   });
 
   const closeMenu = () => setMenuOpen(false);
@@ -258,7 +269,7 @@ export default function Home() {
 
         <div className="project-grid">
           {visibleProjects.map((project) => (
-            <article className={project.id === "identity" ? "project-card project-card--clickable" : "project-card"} key={project.id}>
+            <article className={["identity", "moscet-campaign"].includes(project.id) ? "project-card project-card--clickable" : "project-card"} key={project.id}>
               <div className={project.className}>
                 <span className="art-index">{project.index} / 10</span>
                 {project.id === "swift" && (
@@ -282,6 +293,12 @@ export default function Home() {
                     <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : project.id === "moscet" ? "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT" : project.id === "fashion-ad" ? "CREATIVE SERVICES · FASHION ADVERT" : project.id === "food-ad" ? "CREATIVE SERVICES · FOOD BUSINESS ADVERT" : project.id === "sunjv-polihali" ? "S.U.N J.V. · POLIHALI DAM · LESOTHO" : "SINOHYDRO · LESOTHO"}</span>
                   </div>
                 )}
+                {project.id === "moscet-campaign" && (
+                  <div className="identity-art identity-art--moscet">
+                    <img src="/projects/identity-studies/Moscet/New%20geyzer%20flyer.jpg" alt="Moscet renewable energy promotional flyer" />
+                    <div><span>RENEWABLE ENERGY</span><small>SOCIAL MEDIA CAMPAIGN · LESOTHO</small><b>VIEW CASE STUDY ↗</b></div>
+                  </div>
+                )}
                 {project.id === "identity" && (
                   <div className="identity-art identity-art--leo">
                     <img src="/projects/identity-studies/Leo/Mug.png" alt="LEO branded mug mockup" />
@@ -300,6 +317,7 @@ export default function Home() {
                 {project.id === "swift" && <a className="project-live-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">Visit Swift Supply <span>↗</span></a>}
               </div>
               {project.id === "identity" && <a className="project-card-hit-area" href="/identity-studies/leo" aria-label="Open the LEO complete rebrand case study" />}
+              {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}
             </article>
           ))}
         </div>
