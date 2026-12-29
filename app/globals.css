@@ -166,3 +166,23 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   .hero-copy{padding-bottom:5vh}
   .hero h1{font-size:clamp(66px,14vw,82px);margin:16px 0 20px}
 }
+
+
+/* Give the 3D portrait more presence on mobile without blocking touch controls. */
+@media(max-width:800px){
+  .hero-visual{
+    top:1%;
+    right:-13vw;
+    width:108vw;
+    height:47%;
+    opacity:1;
+  }
+}
+@media(max-width:480px){
+  .hero-visual{
+    top:1%;
+    right:-13vw;
+    width:112vw;
+    height:45%;
+  }
+}
