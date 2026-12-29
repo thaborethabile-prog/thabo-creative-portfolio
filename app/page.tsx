@@ -63,8 +63,8 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Thabo Raliile home">
-          TR<span className="wordmark-dot">.</span>
+        <a className="wordmark brand-logo" href="#home" onClick={closeMenu} aria-label="Thabo Raliile home">
+          <img src="/images/Designs-by-T-H-A-B-O-gif.gif" alt="Designs by T-H-A-B-O" />
         </a>
         <button
           className="menu-toggle"
@@ -224,7 +224,7 @@ export default function Home() {
       </section>
 
       <footer className="site-footer">
-        <a className="wordmark" href="#home">TR<span className="wordmark-dot">.</span></a>
+        <a className="wordmark brand-logo" href="#home" aria-label="Thabo Raliile home"><img src="/images/Designs-by-T-H-A-B-O-gif.gif" alt="Designs by T-H-A-B-O" /></a>
         <span>© 2026 THABO RALIILE</span>
         <span>CREATIVE PORTFOLIO · LESOTHO</span>
         <a href="#home">BACK TO TOP ↑</a>
