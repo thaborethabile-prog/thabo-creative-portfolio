@@ -59,6 +59,17 @@ const projects = [
     tags: ["Videography", "Documentary storytelling", "Sinohydro", "Lesotho"],
   },
   {
+    id: "maluti",
+    index: "05",
+    category: "Promotional film · Agriculture & trade",
+    title: "Maluti Wool & Mohair",
+    description: "A promotional film celebrating the people and trade behind Lesotho’s wool and mohair industry. Based in Masianokeng, Maseru, Maluti Wool & Mohair Centre connects local farmers with the wool and mohair market, helping bring their natural fibres into the wider trading chain. The story centres the farmers, their work and the value of an industry rooted in Lesotho’s highlands.",
+    status: "Promotional film · Maluti Wool & Mohair Centre",
+    className: "project-art project-art--film",
+    videoUrl: "/videos/Adobe%20Express%20-%20MW%26MH%20full%20video%20render%202.mp4",
+    tags: ["Promotional video", "Agriculture", "Wool & mohair", "Lesotho"],
+  },
+  {
     id: "identity",
     index: "03",
     category: "Graphic & visual identity",
@@ -79,7 +90,7 @@ export default function Home() {
   const visibleProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
     if (activeFilter === "Brand & digital") return ["swift", "swift-marketplace", "wix-portfolio"].includes(project.id);
-    if (activeFilter === "Film") return project.id === "polihali";
+    if (activeFilter === "Film") return ["polihali", "maluti"].includes(project.id);
     return project.id === "identity";
   });
 
@@ -179,13 +190,13 @@ export default function Home() {
                     <a className="swift-preview-link" href={project.previewUrl} target="_blank" rel="noreferrer">OPEN WEBSITE <span>↗</span></a>
                   </div>
                 )}
-                {project.id === "polihali" && project.videoUrl && (
+                {(project.id === "polihali" || project.id === "maluti") && project.videoUrl && (
                   <div className="film-video-wrap">
-                    <video controls playsInline preload="metadata" aria-label="The Light That Mends the Canyon — Sinohydro projects in Lesotho">
+                    <video controls playsInline preload="metadata" aria-label={project.title}>
                       <source src={project.videoUrl} type="video/mp4" />
                       Your browser does not support HTML video.
                     </video>
-                    <span className="film-video-label">SINOHYDRO · LESOTHO</span>
+                    <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : "SINOHYDRO · LESOTHO"}</span>
                   </div>
                 )}
                 {project.id === "identity" && <div className="identity-art"><span>FORM / FUNCTION</span><strong>MAKE<br /><i>YOUR</i><br />MARK.</strong><small>IDENTITY EXPLORATIONS</small></div>}
