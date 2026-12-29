@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import InteractiveModel from "@/components/InteractiveModel";
 
 const disciplines = [
   { number: "01", title: "Visual storytelling", detail: "Videography · Editing · Direction" },
@@ -84,8 +85,7 @@ export default function Home() {
 
       <section className="hero" id="home">
         <div className="hero-grain" />
-        <div className="hero-orbit hero-orbit--one" />
-        <div className="hero-orbit hero-orbit--two" />
+        <div className="hero-visual"><InteractiveModel /></div>
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot" /> INDEPENDENT CREATIVE · MASERU, LESOTHO</p>
           <h1>Ideas made<br /><em>visible.</em></h1>
