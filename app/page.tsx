@@ -318,11 +318,16 @@ export default function Home() {
                   </div>
                 )}
                 {project.id === "swift-brand" && (
-                  <div className="identity-art identity-art--swift-brand" aria-label="Swift brand logo on a clean brand presentation">
-                    <div className="swift-brand-logo-panel">
+                  <div className="identity-art identity-art--swift-brand" aria-label="Swift brand identity and promotional poster collection">
+                    <div className="swift-brand-card-top">
                       <img src="/projects/identity-studies/Swift/Swift%20Logo%20blue.png" alt="Swift logo" />
+                      <span>BRAND<br />IN MOTION</span>
                     </div>
-                    <span className="swift-brand-card-label">BRAND & PROMOTIONAL DESIGN</span>
+                    <div className="swift-brand-poster-stage">
+                      <img className="swift-brand-poster-main" src="/projects/identity-studies/Swift/promotion%20poster%201.jpg" alt="Swift promotional poster" />
+                      <img className="swift-brand-poster-side" src="/projects/identity-studies/Swift/promotion%20poster%202.jpg" alt="Second Swift promotional poster" />
+                    </div>
+                    <div className="swift-brand-card-bottom"><span>IDENTITY / CAMPAIGN / SIGNAGE</span><b>SWIFT</b></div>
                   </div>
                 )}
                 {project.id === "identity" && (
