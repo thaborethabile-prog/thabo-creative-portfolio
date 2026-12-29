@@ -881,3 +881,9 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
 .discipline-row--interactive:focus-visible{outline:1px solid var(--acid);outline-offset:4px}
 .discipline-row--interactive:hover .discipline-plus{color:var(--acid);transform:translate(3px,-3px)}
 .discipline-plus{transition:color .2s ease,transform .2s ease}
+
+
+/* Remove the table-like rules around the clickable approach entries. */
+.discipline-list{border-top:0}
+.discipline-row--interactive{border:0;outline:0;box-shadow:none}
+.discipline-row--interactive:focus-visible{outline:0;box-shadow:inset 0 0 0 1px var(--acid)}
