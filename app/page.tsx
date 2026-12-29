@@ -49,13 +49,14 @@ const projects = [
   },
   {
     id: "polihali",
-    index: "02",
-    category: "Documentary & communication",
-    title: "Stories in motion",
-    description: "A visual storytelling direction focused on place, infrastructure and the human context behind major development projects.",
-    status: "Selected film work · Media to be added",
+    index: "04",
+    category: "Documentary film · Infrastructure in Lesotho",
+    title: "The Light That Mends the Canyon",
+    description: "A film created for Sinohydro, where I currently work, showcasing the company's contribution to Lesotho through the Metolong Dam, Polihali Dam and the A2 Main South 1 road connecting Maseru and Mafeteng.",
+    status: "Latest work · Video feature",
     className: "project-art project-art--film",
-    tags: ["Videography", "Storytelling", "Editing"],
+    videoUrl: "/videos/Adobe%20Express%20-%20Adobe%20Express%20-%20The%20Light%20That%20Mends%20the%20Canyon-English%20version%20(1).mp4",
+    tags: ["Videography", "Documentary storytelling", "Sinohydro", "Lesotho"],
   },
   {
     id: "identity",
@@ -178,7 +179,15 @@ export default function Home() {
                     <a className="swift-preview-link" href={project.previewUrl} target="_blank" rel="noreferrer">OPEN WEBSITE <span>↗</span></a>
                   </div>
                 )}
-                {project.id === "polihali" && <div className="film-art"><span>FIELD NOTES / LESOTHO</span><strong>LAND.<br />PEOPLE.<br /><em>CONNECTION.</em></strong><small>A STORY IN PROGRESS</small></div>}
+                {project.id === "polihali" && project.videoUrl && (
+                  <div className="film-video-wrap">
+                    <video controls playsInline preload="metadata" aria-label="The Light That Mends the Canyon — Sinohydro projects in Lesotho">
+                      <source src={project.videoUrl} type="video/mp4" />
+                      Your browser does not support HTML video.
+                    </video>
+                    <span className="film-video-label">SINOHYDRO · LESOTHO</span>
+                  </div>
+                )}
                 {project.id === "identity" && <div className="identity-art"><span>FORM / FUNCTION</span><strong>MAKE<br /><i>YOUR</i><br />MARK.</strong><small>IDENTITY EXPLORATIONS</small></div>}
                 <span className="art-category">{project.category}</span>
               </div>
