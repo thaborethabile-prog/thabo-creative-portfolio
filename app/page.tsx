@@ -112,12 +112,13 @@ const projects = [
   {
     id: "identity",
     index: "09",
-    category: "Graphic & visual identity",
-    title: "Identity studies",
-    description: "A collection in progress exploring visual identity, typography and promotional design through selected creative studies.",
-    status: "Selected studies · Media to be added",
+    category: "Brand identity · Technology & connectivity",
+    title: "LEO — Complete Brand Rebrand",
+    description: "A complete rebrand for LEO, a Lesotho-based internet service provider and technology partner. The identity is carried across a coordinated range of branded merchandise and everyday business touchpoints.",
+    role: "Brand identity development and branded merchandise visualisation. The project gallery presents the supplied brand applications.",
+    status: "Brand identity · LEO (Pty) Ltd · Lesotho",
     className: "project-art project-art--identity",
-    tags: ["Graphic design", "Typography", "Visual systems"],
+    tags: ["Brand strategy", "Visual identity", "Merchandise", "Graphic design", "Mockups"],
   },
   {
     id: "wix-portfolio",
@@ -281,7 +282,12 @@ export default function Home() {
                     <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : project.id === "moscet" ? "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT" : project.id === "fashion-ad" ? "CREATIVE SERVICES · FASHION ADVERT" : project.id === "food-ad" ? "CREATIVE SERVICES · FOOD BUSINESS ADVERT" : project.id === "sunjv-polihali" ? "S.U.N J.V. · POLIHALI DAM · LESOTHO" : "SINOHYDRO · LESOTHO"}</span>
                   </div>
                 )}
-                {project.id === "identity" && <div className="identity-art"><span>FORM / FUNCTION</span><strong>MAKE<br /><i>YOUR</i><br />MARK.</strong><small>IDENTITY EXPLORATIONS</small></div>}
+                {project.id === "identity" && (
+                  <div className="identity-art identity-art--leo">
+                    <img src="/projects/identity-studies/Leo/Mug.png" alt="LEO branded mug mockup" />
+                    <div><span>IDENTITY / APPLICATION</span><strong>LEO</strong><small>LESOTHO · TECHNOLOGY & CONNECTIVITY</small></div>
+                  </div>
+                )}
                 <span className="art-category">{project.category}</span>
               </div>
               <div className="project-meta">
@@ -290,6 +296,35 @@ export default function Home() {
                 {project.role && <p className="project-role">{project.role}</p>}
                 <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 <span className="project-status">{project.status}</span>
+                {project.id === "identity" && (
+                  <div className="identity-case-study">
+                    <div className="identity-case-intro">
+                      <span className="identity-kicker">01 / BRAND APPLICATIONS</span>
+                      <h4>A connected identity, across the details.</h4>
+                      <p>LEO provides internet connectivity and technology services in Lesotho, including business connectivity, managed infrastructure, cybersecurity and hosting. Its local roots date back to 1997.</p>
+                      <a href="https://leo.co.ls/" target="_blank" rel="noreferrer">Explore LEO <span>↗</span></a>
+                    </div>
+                    <div className="identity-gallery">
+                      {[
+                        ["Baseball_Cap.png", "Baseball cap"],
+                        ["Bucket_Hat.png", "Bucket hat"],
+                        ["Calendar.png", "Calendar"],
+                        ["Lanyard.png", "Lanyard"],
+                        ["Mug.png", "Branded mug"],
+                        ["Note_Book.png", "Notebook"],
+                        ["Pen.png", "Pen"],
+                        ["flash drive.png", "Flash drive"],
+                        ["polo shirt design.png", "Polo shirt"],
+                      ].map(([file, label]) => (
+                        <figure className="identity-gallery-item" key={file}>
+                          <img src={`/projects/identity-studies/Leo/${encodeURIComponent(file)}`} alt={`LEO branded ${label.toLowerCase()} design`} loading="lazy" />
+                          <figcaption>{label}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                    <p className="identity-credit">A complete rebrand expressed through branded merchandise and corporate touchpoints.</p>
+                  </div>
+                )}
                 {project.id === "swift" && <a className="project-live-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">Visit Swift Supply <span>↗</span></a>}
               </div>
             </article>
