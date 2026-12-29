@@ -773,3 +773,23 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
     letter-spacing:.1em;
   }
 }
+
+
+/* Slightly smaller typography on the Moscet campaign card. */
+.identity-art--moscet .moscet-editorial-copy .moscet-editorial-kicker{
+  font-size:clamp(5px,.56vw,7px);
+  margin-bottom:clamp(12px,1.8vw,21px);
+}
+.identity-art--moscet .moscet-editorial-copy strong{
+  font-size:clamp(22px,3.6vw,48px);
+}
+.identity-art--moscet .moscet-editorial-copy strong em{font-size:1.04em}
+.identity-art--moscet .moscet-editorial-copy small{
+  font-size:clamp(5px,.52vw,7px);
+  margin-top:clamp(13px,1.8vw,22px);
+}
+@media(max-width:700px){
+  .identity-art--moscet .moscet-editorial-copy .moscet-editorial-kicker{font-size:5px}
+  .identity-art--moscet .moscet-editorial-copy strong{font-size:clamp(20px,5.8vw,32px)}
+  .identity-art--moscet .moscet-editorial-copy small{font-size:5px}
+}
