@@ -576,20 +576,15 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   inset:0;
   width:100%;
   height:100%;
-  object-fit:cover;
-  object-position:left top;
+  object-fit:contain;
+  object-position:center;
   border:0;
   border-radius:0;
   box-shadow:none;
-  /* The source flyer sits in the upper-left of a larger grey mockup canvas.
-     Scale from that corner so the flyer itself expands across the card,
-     cropping the unused mockup area off the right and bottom. */
-  transform-origin:left top;
-  transform:scale(1.32);
-  transition:transform .55s ease,filter .55s ease;
+  transform:none;
+  transition:filter .4s ease;
 }
 .project-card--clickable:hover .identity-art--moscet .moscet-card-artwork{
-  transform-origin:left top;
-  transform:scale(1.36);
-  filter:saturate(1.06);
+  transform:none;
+  filter:saturate(1.04);
 }
