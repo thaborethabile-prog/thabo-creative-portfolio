@@ -367,3 +367,19 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
 .film-video-wrap{position:absolute;inset:0;background:#080b09;overflow:hidden}
 .film-video-wrap video{display:block;width:100%;height:100%;object-fit:contain;background:#080b09}
 .film-video-label{position:absolute;top:15px;right:16px;z-index:2;padding:8px 10px;background:rgba(10,14,11,.76);border:1px solid rgba(255,255,255,.22);color:#f0eee8;font-family:var(--mono);font-size:8px;letter-spacing:.13em;pointer-events:none}
+
+
+/* Clear production credits make personal contribution easy for recruiters to identify. */
+.project-role{
+  margin:0 0 16px!important;
+  padding:12px 14px;
+  border-left:2px solid var(--acid);
+  background:rgba(213,243,106,.055);
+  color:#d7d4ca!important;
+  font-size:12px!important;
+  line-height:1.65!important;
+  max-width:520px;
+}
+@media(max-width:800px){
+  .project-role{font-size:11px!important;padding:11px 12px}
+}
