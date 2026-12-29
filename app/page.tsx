@@ -22,7 +22,7 @@ const projects = [
     role: "Shot the footage, edited the film, and created the audio, voiceover and soundtrack.",
     status: "Featured film · Sinohydro",
     className: "project-art project-art--film",
-    videoUrl: "/videos/Adobe%20Express%20-%20Adobe%20Express%20-%20The%20Light%20That%20Mends%20the%20Canyon-English%20version%20(1).mp4",
+    videoUrl: "/videos/The%20Light%20That%20Mends%20the%20Canyon-English%20version.mp4",
     tags: ["Videography", "Video editing", "Audio production", "Voiceover", "Sinohydro"],
   },
   {
