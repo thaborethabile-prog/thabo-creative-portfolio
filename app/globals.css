@@ -524,3 +524,11 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
  .identity-art--moscet span,.identity-art--moscet small{font-size:6px}
  .moscet-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Use the Moscet campaign poster as a full-bleed project-card thumbnail. */
+.project-art--moscet{position:relative;overflow:hidden;background:#dce7df}
+.identity-art--moscet{position:absolute;inset:0;display:block;padding:0;background:transparent}
+.identity-art--moscet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:transparent;box-shadow:none}
+.identity-art--moscet div{display:none}
+.project-card--clickable:hover .identity-art--moscet img{transform:scale(1.025);transition:transform .45s ease}
