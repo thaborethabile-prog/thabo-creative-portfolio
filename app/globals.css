@@ -410,3 +410,23 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
     padding-bottom:2px;
   }
 }
+
+
+/* Social links: recognizable brand marks with consistent accessible hit areas. */
+.social-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.social-link{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:9px 13px;border:1px solid rgba(23,24,18,.25);border-radius:3px;color:#171812;font-size:11px;font-weight:600;transition:background .2s ease,transform .2s ease,border-color .2s ease}
+.social-link:hover{background:rgba(23,24,18,.08);border-color:rgba(23,24,18,.55);transform:translateY(-2px)}
+.social-icon{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px}
+.social-icon svg{display:block;width:21px;height:21px}
+.social-link--behance .social-icon svg{width:24px;height:24px}
+.social-arrow{font-size:13px;margin-left:3px;opacity:.65}
+@media(max-width:800px){
+  .social-links{gap:8px;margin-top:25px}
+  .social-link{min-height:44px;padding:9px 11px;font-size:10px}
+}
+@media(max-width:480px){
+  .social-links{gap:7px}
+  .social-link{gap:7px;padding:9px;font-size:9px}
+  .social-icon{width:20px;height:20px;flex-basis:20px}
+  .social-icon svg{width:19px;height:19px}
+}
