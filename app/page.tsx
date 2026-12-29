@@ -18,8 +18,8 @@ const projects = [
     index: "01",
     category: "Brand & digital experience",
     title: "Swift Supply",
-    description: "A developing B2B branding studio concept. Exploring how a clear brand system and digital product experience can help organisations bring branded merchandise to life.",
-    status: "Concept · In development",
+    description: "A live B2B branding studio where businesses can preview custom merchandise, personalise a ceramic mug in 3D, and request bulk quotes. The experience brings product customisation and brand presentation together.",
+    status: "Live website · Product experience in development",
     className: "project-art project-art--swift",
     tags: ["Brand thinking", "Digital experience", "Product visualisation"],
   },
@@ -142,7 +142,26 @@ export default function Home() {
             <article className="project-card" key={project.id}>
               <div className={project.className}>
                 <span className="art-index">{project.index} / 03</span>
-                {project.id === "swift" && <div className="swift-art"><span>SWIFT</span><strong>SUPPLY</strong><i>BRAND YOUR BUSINESS.</i></div>}
+                {project.id === "swift" && (
+                  <div className="swift-live-preview">
+                    <iframe
+                      src="https://swift-supply.vercel.app/"
+                      title="Live preview of the Swift Supply homepage"
+                      loading="lazy"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    />
+                    <a
+                      className="swift-preview-link"
+                      href="https://swift-supply.vercel.app/"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Open the live Swift Supply website in a new tab"
+                    >
+                      VIEW LIVE WEBSITE <span>↗</span>
+                    </a>
+                  </div>
+                )}
                 {project.id === "polihali" && <div className="film-art"><span>FIELD NOTES / LESOTHO</span><strong>LAND.<br />PEOPLE.<br /><em>CONNECTION.</em></strong><small>A STORY IN PROGRESS</small></div>}
                 {project.id === "identity" && <div className="identity-art"><span>FORM / FUNCTION</span><strong>MAKE<br /><i>YOUR</i><br />MARK.</strong><small>IDENTITY EXPLORATIONS</small></div>}
                 <span className="art-category">{project.category}</span>
@@ -152,6 +171,7 @@ export default function Home() {
                 <p>{project.description}</p>
                 <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 <span className="project-status">{project.status}</span>
+                {project.id === "swift" && <a className="project-live-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">Visit Swift Supply <span>↗</span></a>}
               </div>
             </article>
           ))}
