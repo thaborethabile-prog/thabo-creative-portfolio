@@ -243,7 +243,7 @@ export default function Home() {
                     <a className="swift-preview-link" href={project.previewUrl} target="_blank" rel="noreferrer">OPEN WEBSITE <span>↗</span></a>
                   </div>
                 )}
-                {(["polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id)) && project.videoUrl && (
+                {(["polihali", "sunjv-polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id)) && project.videoUrl && (
                   <div className="film-video-wrap">
                     <video controls playsInline preload="metadata" aria-label={project.title}>
                       <source src={project.videoUrl} type="video/mp4" />
