@@ -63,7 +63,7 @@ const projects = [
   },
   {
     id: "swift",
-    index: "04",
+    index: "05",
     category: "Brand & digital experience",
     title: "Swift Supply",
     description: "A B2B branding studio concept where businesses can preview custom merchandise, personalise a ceramic mug in 3D and request bulk quotes. It brings product customisation and brand presentation into one digital experience.",
@@ -74,7 +74,7 @@ const projects = [
   },
   {
     id: "swift-marketplace",
-    index: "05",
+    index: "06",
     category: "E-commerce · Web application",
     title: "Swift Marketplace",
     description: "A Lesotho-focused online marketplace concept bringing independent sellers, product discovery and shopping into one digital experience.",
@@ -87,7 +87,7 @@ const projects = [
   },
   {
     id: "identity",
-    index: "06",
+    index: "07",
     category: "Graphic & visual identity",
     title: "Identity studies",
     description: "A collection in progress exploring visual identity, typography and promotional design through selected creative studies.",
@@ -97,7 +97,7 @@ const projects = [
   },
   {
     id: "wix-portfolio",
-    index: "07",
+    index: "08",
     category: "Personal website · Brand experience",
     title: "Earlier creative portfolio",
     description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
