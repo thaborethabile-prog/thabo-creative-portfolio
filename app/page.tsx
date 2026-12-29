@@ -4,48 +4,48 @@ import { useState } from "react";
 import InteractiveModel from "@/components/InteractiveModel";
 
 const disciplines = [
-  { number: "01", title: "Visual storytelling", detail: "Videography · Editing · Direction" },
-  { number: "02", title: "Brand & graphic design", detail: "Identity · Campaigns · Art direction" },
-  { number: "03", title: "Creative development", detail: "Web experiences · Digital products" },
-  { number: "04", title: "3D & product visuals", detail: "Product visualisation · 3D exploration" },
-  { number: "05", title: "Marketing & communication", detail: "Brand communication · Content strategy" },
-  { number: "06", title: "Art & experimentation", detail: "Personal work · Illustration · Ideas" },
+  { number: "01", title: "Photography", detail: "People · Places · Products · Events" },
+  { number: "02", title: "Videography & film", detail: "Interviews · Documentaries · Promotional stories" },
+  { number: "03", title: "Editing & post-production", detail: "Visual sequencing · Sound · Finishing" },
+  { number: "04", title: "Graphic & brand design", detail: "Visual identity · Layout · Campaign materials" },
+  { number: "05", title: "Marketing communication", detail: "Content planning · Clear messaging · Brand consistency" },
+  { number: "06", title: "Digital experiences", detail: "Web design · Interactive ideas · 3D exploration" },
 ];
 
 const projects = [
   {
     id: "swift",
     index: "01",
-    category: "Digital experience",
+    category: "Brand & digital experience",
     title: "Swift Supply",
-    description: "A B2B branding studio concept exploring how businesses can preview and order custom-branded merchandise.",
-    status: "Product concept · In development",
+    description: "A developing B2B branding studio concept. Exploring how a clear brand system and digital product experience can help organisations bring branded merchandise to life.",
+    status: "Concept · In development",
     className: "project-art project-art--swift",
-    tags: ["Product design", "Web application", "3D preview"],
+    tags: ["Brand thinking", "Digital experience", "Product visualisation"],
   },
   {
     id: "polihali",
     index: "02",
-    category: "Film & storytelling",
+    category: "Documentary & communication",
     title: "Stories in motion",
-    description: "Documentary and communication work exploring place, infrastructure and the people connected to it.",
-    status: "Video work · Selected project",
+    description: "A visual storytelling direction focused on place, infrastructure and the human context behind major development projects.",
+    status: "Selected film work · Media to be added",
     className: "project-art project-art--film",
-    tags: ["Video production", "Editing", "Communication"],
+    tags: ["Videography", "Storytelling", "Editing"],
   },
   {
     id: "identity",
     index: "03",
-    category: "Brand identity",
+    category: "Graphic & visual identity",
     title: "Identity studies",
-    description: "A selection of visual identity explorations, logo systems and promotional design.",
-    status: "Graphic design · Selected studies",
+    description: "A collection in progress exploring visual identity, typography and promotional design through selected creative studies.",
+    status: "Selected studies · Media to be added",
     className: "project-art project-art--identity",
-    tags: ["Visual identity", "Graphic design", "Art direction"],
+    tags: ["Graphic design", "Typography", "Visual systems"],
   },
 ];
 
-const filters = ["All work", "Digital", "Film", "Identity"];
+const filters = ["All work", "Brand & digital", "Film", "Design"];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -53,7 +53,7 @@ export default function Home() {
 
   const visibleProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
-    if (activeFilter === "Digital") return project.id === "swift";
+    if (activeFilter === "Brand & digital") return project.id === "swift";
     if (activeFilter === "Film") return project.id === "polihali";
     return project.id === "identity";
   });
@@ -76,10 +76,10 @@ export default function Home() {
           <span /><span />
         </button>
         <nav className={menuOpen ? "main-nav main-nav--open" : "main-nav"} aria-label="Main navigation">
-          <a href="#work" onClick={closeMenu}>Selected work</a>
-          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#work" onClick={closeMenu}>Work</a>
+          <a href="#about" onClick={closeMenu}>Approach</a>
           <a href="#capabilities" onClick={closeMenu}>Capabilities</a>
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Let&apos;s talk <span>↗</span></a>
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>Get in touch <span>↗</span></a>
         </nav>
       </header>
 
@@ -87,14 +87,20 @@ export default function Home() {
         <div className="hero-grain" />
         <div className="hero-visual"><InteractiveModel /></div>
         <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> INDEPENDENT CREATIVE · MASERU, LESOTHO</p>
+          <p className="eyebrow"><span className="status-dot" /> CREATIVE PORTFOLIO · MASERU, LESOTHO</p>
           <h1>Ideas made<br /><em>visible.</em></h1>
           <div className="hero-bottom">
-            <p className="hero-intro">I&apos;m Thabo Raliile — a multidisciplinary creative working across design, film and digital experiences.</p>
+            <div className="hero-intro-wrap">
+              <p className="hero-intro">I’m Thabo Raliile. I create visual content and digital experiences that help people understand, connect with and remember ideas.</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#work">Explore my work <span>↓</span></a>
+                <a className="button button-quiet" href="#contact">Let’s talk <span>↗</span></a>
+              </div>
+            </div>
             <a className="circle-link" href="#work" aria-label="Explore selected work"><span>↓</span></a>
           </div>
         </div>
-        <div className="hero-side-note">DESIGNING WHAT&apos;S NEXT <span>—</span> 2026</div>
+        <div className="hero-side-note">STORY · DESIGN · COMMUNICATION <span>—</span> 2026</div>
         <div className="hero-index">01 / 06</div>
       </section>
 
@@ -102,7 +108,7 @@ export default function Home() {
         <div className="ticker-track">
           {Array.from({ length: 2 }).map((_, index) => (
             <span className="ticker-group" key={index}>
-              DESIGN <b>✳</b> STORYTELLING <b>✳</b> DIGITAL CRAFT <b>✳</b> VISUAL CULTURE <b>✳</b> IDEAS IN MOTION <b>✳</b>
+              PHOTOGRAPHY <b>✳</b> FILM <b>✳</b> DESIGN <b>✳</b> STORYTELLING <b>✳</b> COMMUNICATION <b>✳</b>
             </span>
           ))}
         </div>
@@ -111,10 +117,10 @@ export default function Home() {
       <section className="section work-section" id="work">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">A FEW THINGS I&apos;VE BEEN MAKING</p>
-            <h2>Selected <em>work.</em></h2>
+            <p className="eyebrow">SELECTED PROJECTS & CREATIVE EXPLORATIONS</p>
+            <h2>Work that tells<br /><em>a story.</em></h2>
           </div>
-          <p className="section-aside">A growing collection of projects, experiments and visual ideas.</p>
+          <p className="section-aside">A developing portfolio across visual storytelling, brand communication and digital creativity.</p>
         </div>
 
         <div className="filter-row" role="group" aria-label="Filter projects">
@@ -137,7 +143,7 @@ export default function Home() {
               <div className={project.className}>
                 <span className="art-index">{project.index} / 03</span>
                 {project.id === "swift" && <div className="swift-art"><span>SWIFT</span><strong>SUPPLY</strong><i>BRAND YOUR BUSINESS.</i></div>}
-                {project.id === "polihali" && <div className="film-art"><span>FIELD NOTES / LESOTHO</span><strong>LAND.<br />PEOPLE.<br /><em>PROGRESS.</em></strong><small>A FILM STUDY</small></div>}
+                {project.id === "polihali" && <div className="film-art"><span>FIELD NOTES / LESOTHO</span><strong>LAND.<br />PEOPLE.<br /><em>CONNECTION.</em></strong><small>A STORY IN PROGRESS</small></div>}
                 {project.id === "identity" && <div className="identity-art"><span>FORM / FUNCTION</span><strong>MAKE<br /><i>YOUR</i><br />MARK.</strong><small>IDENTITY EXPLORATIONS</small></div>}
                 <span className="art-category">{project.category}</span>
               </div>
@@ -150,17 +156,17 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="work-note">Project visuals above are typographic placeholders for the first build. They are not final project artwork. Original imagery and verified case-study details will replace them as the portfolio is curated.</p>
+        <p className="work-note">This is the portfolio structure. Project artwork, photography, video and detailed case studies will be added in the next content-curation stage. Concept work and work in progress will be clearly identified.</p>
       </section>
 
       <section className="manifesto" id="about">
-        <div className="manifesto-label"><span className="status-dot" /> A LITTLE ABOUT HOW I WORK</div>
+        <div className="manifesto-label"><span className="status-dot" /> THE THINKING BEHIND THE WORK</div>
         <div className="manifesto-content">
-          <h2>Curiosity is the<br />starting point.<br /><em>Making is the method.</em></h2>
+          <h2>Creative work<br />is more than<br /><em>what you see.</em></h2>
           <div className="manifesto-detail">
-            <p>I move between creative disciplines to turn ideas into clear, thoughtful experiences. Sometimes that means shaping a brand. Sometimes it means telling a story through film, building a digital tool or exploring a form in 3D.</p>
-            <p>I care about the thinking behind the work as much as the final thing people see, use and remember.</p>
-            <a className="text-link" href="#contact">A little more about me <span>↗</span></a>
+            <p>Good communication starts with understanding the message, the audience and the purpose. I approach each project by looking for the clearest and most engaging way to bring those pieces together.</p>
+            <p>That might mean capturing a real moment, shaping a story through film, building a visual identity or creating a digital experience. The aim is always to make the message meaningful and easy to connect with.</p>
+            <a className="text-link" href="#capabilities">Explore my creative approach <span>↘</span></a>
           </div>
         </div>
         <div className="manifesto-ghost">THABO</div>
@@ -169,10 +175,10 @@ export default function Home() {
       <section className="section capabilities-section" id="capabilities">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">WHAT I BRING TO THE TABLE</p>
-            <h2>Different tools.<br /><em>One perspective.</em></h2>
+            <p className="eyebrow">CREATIVE & COMMUNICATION PRACTICE</p>
+            <h2>One message.<br /><em>Many ways to tell it.</em></h2>
           </div>
-          <p className="section-aside">A flexible creative skill set for ambitious ideas and meaningful work.</p>
+          <p className="section-aside">A cross-disciplinary approach to helping organisations communicate clearly and connect with people.</p>
         </div>
         <div className="discipline-list">
           {disciplines.map((item) => (
@@ -187,11 +193,12 @@ export default function Home() {
       </section>
 
       <section className="contact-section" id="contact">
-        <div className="contact-topline"><span>HAVE A PROJECT IN MIND?</span><span>OPEN TO OPPORTUNITIES · 2026</span></div>
-        <h2>Let&apos;s make<br /><em>something matter.</em></h2>
+        <div className="contact-topline"><span>LET’S CREATE SOMETHING MEANINGFUL</span><span>MASERU, LESOTHO · 2026</span></div>
+        <h2>Have a story<br /><em>worth sharing?</em></h2>
+        <p className="contact-lead">I’m open to conversations about marketing and communication opportunities, creative collaborations and selected freelance projects.</p>
         <a className="contact-email" href="mailto:thaborethabile@gmail.com">thaborethabile@gmail.com <span>↗</span></a>
         <div className="contact-bottom">
-          <p>Available for full-time opportunities, collaborations and selected freelance projects.</p>
+          <p>For opportunities, project enquiries or a conversation about creative work, get in touch.</p>
           <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
         </div>
       </section>
@@ -199,7 +206,7 @@ export default function Home() {
       <footer className="site-footer">
         <a className="wordmark" href="#home">TR<span className="wordmark-dot">.</span></a>
         <span>© 2026 THABO RALIILE</span>
-        <span>MADE WITH INTENTION IN LESOTHO</span>
+        <span>CREATIVE PORTFOLIO · LESOTHO</span>
         <a href="#home">BACK TO TOP ↑</a>
       </footer>
     </main>
