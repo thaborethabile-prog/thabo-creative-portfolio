@@ -43,6 +43,7 @@ const projects = [
     category: "Brand & digital experience",
     title: "Swift Supply",
     description: "A B2B branding studio concept where businesses can preview custom merchandise, personalise a ceramic mug in 3D and request bulk quotes. It brings product customisation and brand presentation into one digital experience.",
+    role: "My role: UX/UI design and digital product experience, shaping the customer journey and interface for product discovery, customisation and quote requests.",
     status: "Live website · Product experience in development",
     className: "project-art project-art--swift",
     tags: ["Brand thinking", "Digital experience", "Product visualisation"],
@@ -53,6 +54,7 @@ const projects = [
     category: "E-commerce · Web application",
     title: "Swift Marketplace",
     description: "A Lesotho-focused online marketplace concept bringing independent sellers, product discovery and shopping into one digital experience.",
+    role: "My role: UX/UI and web experience design, focused on how customers discover products and move through the marketplace.",
     status: "Development website · Open live preview",
     className: "project-art project-art--web",
     previewUrl: "https://swift-dev-3d3ae.web.app/",
@@ -75,6 +77,7 @@ const projects = [
     category: "Personal website · Brand experience",
     title: "Earlier creative portfolio",
     description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
+    role: "My role: Website layout and UX/UI presentation, organising creative work into a clear portfolio experience.",
     status: "Published website · Earlier portfolio",
     className: "project-art project-art--web",
     previewUrl: "https://thaborethabile.wixsite.com/website",
@@ -207,6 +210,7 @@ export default function Home() {
               <div className="project-meta">
                 <div className="project-title-row"><span className="project-number">{project.index}</span><h3>{project.title}</h3><span className="project-arrow">↗</span></div>
                 <p>{project.description}</p>
+                {project.role && <p className="project-role">{project.role}</p>}
                 <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 <span className="project-status">{project.status}</span>
                 {project.id === "swift" && <a className="project-live-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">Visit Swift Supply <span>↗</span></a>}
