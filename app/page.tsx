@@ -74,8 +74,20 @@ const projects = [
     tags: ["Video editing", "Music composition", "Soundtrack", "Food businesses", "Stock footage"],
   },
   {
-    id: "swift",
+    id: "sunjv-polihali",
     index: "06",
+    category: "Corporate film · Infrastructure in Lesotho",
+    title: "Polihali Dam — S.U.N J.V.",
+    description: "A film produced for S.U.N J.V. showcasing the Polihali Dam project and presenting it to both Chinese and Basotho audiences.",
+    role: "Shot the footage, edited the video and created the sound design.",
+    status: "Corporate film · S.U.N J.V. Polihali Dam",
+    className: "project-art project-art--film",
+    videoUrl: "/videos/SUNJV%20Polihali%20dam_final%20render%20(1).mp4",
+    tags: ["Videography", "Video editing", "Sound design", "Corporate film", "Polihali Dam"],
+  },
+  {
+    id: "swift",
+    index: "07",
     category: "Brand & digital experience",
     title: "Swift Supply",
     description: "A B2B branding studio concept where businesses can preview custom merchandise, personalise a ceramic mug in 3D and request bulk quotes. It brings product customisation and brand presentation into one digital experience.",
@@ -86,7 +98,7 @@ const projects = [
   },
   {
     id: "swift-marketplace",
-    index: "07",
+    index: "08",
     category: "E-commerce · Web application",
     title: "Swift Marketplace",
     description: "A Lesotho-focused online marketplace concept bringing independent sellers, product discovery and shopping into one digital experience.",
@@ -99,7 +111,7 @@ const projects = [
   },
   {
     id: "identity",
-    index: "08",
+    index: "09",
     category: "Graphic & visual identity",
     title: "Identity studies",
     description: "A collection in progress exploring visual identity, typography and promotional design through selected creative studies.",
@@ -109,7 +121,7 @@ const projects = [
   },
   {
     id: "wix-portfolio",
-    index: "09",
+    index: "10",
     category: "Personal website · Brand experience",
     title: "Earlier creative portfolio",
     description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
@@ -131,7 +143,7 @@ export default function Home() {
   const visibleProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
     if (activeFilter === "Brand & digital") return ["swift", "swift-marketplace", "wix-portfolio"].includes(project.id);
-    if (activeFilter === "Film") return ["polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id);
+    if (activeFilter === "Film") return ["polihali", "sunjv-polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id);
     return project.id === "identity";
   });
 
@@ -218,7 +230,7 @@ export default function Home() {
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <div className={project.className}>
-                <span className="art-index">{project.index} / 09</span>
+                <span className="art-index">{project.index} / 10</span>
                 {project.id === "swift" && (
                   <div className="swift-live-preview">
                     <iframe src="https://swift-supply.vercel.app/" title="Live preview of the Swift Supply homepage" loading="lazy" tabIndex={-1} aria-hidden="true" />
@@ -237,7 +249,7 @@ export default function Home() {
                       <source src={project.videoUrl} type="video/mp4" />
                       Your browser does not support HTML video.
                     </video>
-                    <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : project.id === "moscet" ? "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT" : project.id === "fashion-ad" ? "CREATIVE SERVICES · FASHION ADVERT" : project.id === "food-ad" ? "CREATIVE SERVICES · FOOD BUSINESS ADVERT" : "SINOHYDRO · LESOTHO"}</span>
+                    <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : project.id === "moscet" ? "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT" : project.id === "fashion-ad" ? "CREATIVE SERVICES · FASHION ADVERT" : project.id === "food-ad" ? "CREATIVE SERVICES · FOOD BUSINESS ADVERT" : project.id === "sunjv-polihali" ? "S.U.N J.V. · POLIHALI DAM · LESOTHO" : "SINOHYDRO · LESOTHO"}</span>
                   </div>
                 )}
                 {project.id === "identity" && <div className="identity-art"><span>FORM / FUNCTION</span><strong>MAKE<br /><i>YOUR</i><br />MARK.</strong><small>IDENTITY EXPLORATIONS</small></div>}
