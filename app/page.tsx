@@ -38,8 +38,20 @@ const projects = [
     tags: ["Promotional video", "Videography", "Editing", "Audio production", "Lesotho"],
   },
   {
-    id: "swift",
+    id: "moscet",
     index: "03",
+    category: "Animated advert · Renewable energy",
+    title: "Moscet Renewable Energy",
+    description: "A short animated advertisement promoting solar geysers for Moscet Renewable Energy.",
+    role: "Created the clip, animated the advert and designed the sound.",
+    status: "Animated advertisement · Moscet Renewable Energy",
+    className: "project-art project-art--film",
+    videoUrl: "/videos/Moscet%20Solar%20Geyser%20Advert%202.mp4",
+    tags: ["2D animation", "Motion design", "Sound design", "Advertising", "Renewable energy"],
+  },
+  {
+    id: "swift",
+    index: "04",
     category: "Brand & digital experience",
     title: "Swift Supply",
     description: "A B2B branding studio concept where businesses can preview custom merchandise, personalise a ceramic mug in 3D and request bulk quotes. It brings product customisation and brand presentation into one digital experience.",
@@ -50,7 +62,7 @@ const projects = [
   },
   {
     id: "swift-marketplace",
-    index: "04",
+    index: "05",
     category: "E-commerce · Web application",
     title: "Swift Marketplace",
     description: "A Lesotho-focused online marketplace concept bringing independent sellers, product discovery and shopping into one digital experience.",
@@ -63,7 +75,7 @@ const projects = [
   },
   {
     id: "identity",
-    index: "05",
+    index: "06",
     category: "Graphic & visual identity",
     title: "Identity studies",
     description: "A collection in progress exploring visual identity, typography and promotional design through selected creative studies.",
@@ -73,7 +85,7 @@ const projects = [
   },
   {
     id: "wix-portfolio",
-    index: "06",
+    index: "07",
     category: "Personal website · Brand experience",
     title: "Earlier creative portfolio",
     description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
@@ -95,7 +107,7 @@ export default function Home() {
   const visibleProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
     if (activeFilter === "Brand & digital") return ["swift", "swift-marketplace", "wix-portfolio"].includes(project.id);
-    if (activeFilter === "Film") return ["polihali", "maluti"].includes(project.id);
+    if (activeFilter === "Film") return ["polihali", "maluti", "moscet"].includes(project.id);
     return project.id === "identity";
   });
 
@@ -182,7 +194,7 @@ export default function Home() {
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <div className={project.className}>
-                <span className="art-index">{project.index} / 06</span>
+                <span className="art-index">{project.index} / 07</span>
                 {project.id === "swift" && (
                   <div className="swift-live-preview">
                     <iframe src="https://swift-supply.vercel.app/" title="Live preview of the Swift Supply homepage" loading="lazy" tabIndex={-1} aria-hidden="true" />
@@ -195,13 +207,13 @@ export default function Home() {
                     <a className="swift-preview-link" href={project.previewUrl} target="_blank" rel="noreferrer">OPEN WEBSITE <span>↗</span></a>
                   </div>
                 )}
-                {(project.id === "polihali" || project.id === "maluti") && project.videoUrl && (
+                {(["polihali", "maluti", "moscet"].includes(project.id)) && project.videoUrl && (
                   <div className="film-video-wrap">
                     <video controls playsInline preload="metadata" aria-label={project.title}>
                       <source src={project.videoUrl} type="video/mp4" />
                       Your browser does not support HTML video.
                     </video>
-                    <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : "SINOHYDRO · LESOTHO"}</span>
+                    <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : project.id === "moscet" ? "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT" : "SINOHYDRO · LESOTHO"}</span>
                   </div>
                 )}
                 {project.id === "identity" && <div className="identity-art"><span>FORM / FUNCTION</span><strong>MAKE<br /><i>YOUR</i><br />MARK.</strong><small>IDENTITY EXPLORATIONS</small></div>}
