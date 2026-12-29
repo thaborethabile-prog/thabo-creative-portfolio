@@ -704,3 +704,72 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   .identity-art--moscet .moscet-editorial-copy span,
   .identity-art--moscet .moscet-editorial-copy small{font-size:6px;letter-spacing:.1em}
 }
+
+
+/* Refined hierarchy and spacing for Moscet editorial card typography */
+.identity-art--moscet .moscet-editorial-copy{
+  align-self:stretch;
+  justify-content:center;
+  gap:0;
+  padding:3% 0 2% 2%;
+}
+.identity-art--moscet .moscet-editorial-copy .moscet-editorial-kicker{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:clamp(15px,2.2vw,27px);
+  color:#c4d8bd;
+  font-size:clamp(6px,.66vw,8px);
+  font-weight:600;
+  letter-spacing:.19em;
+  white-space:nowrap;
+}
+.identity-art--moscet .moscet-editorial-kicker i{
+  display:inline-block;
+  width:20px;
+  height:1px;
+  background:#d5ed9a;
+  flex:0 0 20px;
+}
+.identity-art--moscet .moscet-editorial-copy strong{
+  max-width:100%;
+  font-size:clamp(27px,4.4vw,59px);
+  line-height:.98;
+  letter-spacing:-.065em;
+  font-weight:500;
+  text-wrap:balance;
+}
+.identity-art--moscet .moscet-editorial-copy strong em{
+  display:inline-block;
+  margin-top:3px;
+  font-size:1.08em;
+}
+.identity-art--moscet .moscet-editorial-copy small{
+  margin-top:clamp(17px,2.4vw,29px);
+  padding-top:clamp(10px,1.2vw,15px);
+  width:min(100%,220px);
+  font-size:clamp(6px,.62vw,8px);
+  letter-spacing:.18em;
+  line-height:1.5;
+}
+@media(max-width:700px){
+  .identity-art--moscet .moscet-editorial-copy{padding:0}
+  .identity-art--moscet .moscet-editorial-copy .moscet-editorial-kicker{
+    white-space:normal;
+    gap:5px;
+    margin-bottom:12px;
+    font-size:6px;
+    letter-spacing:.09em;
+  }
+  .identity-art--moscet .moscet-editorial-kicker i{width:12px;flex-basis:12px}
+  .identity-art--moscet .moscet-editorial-copy strong{
+    font-size:clamp(25px,7.2vw,40px);
+    line-height:1;
+  }
+  .identity-art--moscet .moscet-editorial-copy small{
+    margin-top:13px;
+    padding-top:9px;
+    font-size:6px;
+    letter-spacing:.1em;
+  }
+}
