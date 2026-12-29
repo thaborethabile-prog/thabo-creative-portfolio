@@ -154,6 +154,17 @@ const projects = [
     tags: ["Graphic design", "Poster design", "Event promotion", "Advertising", "Campaigns"],
   },
   {
+    id: "cv",
+    index: "14",
+    category: "Professional profile · Downloadable CV",
+    title: "Curriculum Vitae",
+    description: "A concise overview of my experience, creative disciplines, professional capabilities and selected work.",
+    role: "Downloadable PDF résumé.",
+    status: "CV PDF coming soon",
+    className: "project-art project-art--cv",
+    tags: ["Professional profile", "Experience", "Skills", "PDF"],
+  },
+  {
     id: "wix-portfolio",
     index: "11",
     category: "Personal website · Brand experience",
@@ -350,6 +361,13 @@ export default function Home() {
                       <img className="poster-campaigns-right" src="/projects/posters-and-campaigns/youth%20chillas.jpg" alt="Youth Chillas event poster" />
                     </div>
                     <div className="poster-campaigns-footer"><span>EVENTS / PROMOTION / VISUAL DESIGN</span><b>13 — 13</b></div>
+                  </div>
+                )}
+                {project.id === "cv" && (
+                  <div className="identity-art identity-art--cv" aria-label="Curriculum vitae download card, PDF coming soon">
+                    <div className="cv-card-top"><span>THABO RALIILE</span><span>PROFILE / 2026</span></div>
+                    <div className="cv-card-main"><span className="cv-card-index">14</span><div><small>PROFESSIONAL PROFILE</small><strong>Curriculum<br /><em>Vitae.</em></strong><p>Experience · Skills · Selected work</p></div></div>
+                    <div className="cv-card-bottom"><span>DOWNLOADABLE PDF</span><b>COMING SOON ↗</b></div>
                   </div>
                 )}
                 {project.id === "identity" && (
