@@ -297,13 +297,13 @@ export default function Home() {
                 {project.id === "swift" && (
                   <div className="swift-live-preview">
                     <iframe src="https://swift-supply.vercel.app/" title="Live preview of the Swift Supply homepage" loading="lazy" tabIndex={-1} aria-hidden="true" />
-                    <a className="swift-preview-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">VIEW LIVE WEBSITE <span>↗</span></a>
+                    <a className="swift-preview-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">VIEW WEBSITE <span>↗</span></a>
                   </div>
                 )}
                 {project.previewUrl && (
                   <div className="swift-live-preview">
                     <iframe src={project.previewUrl} title={project.previewTitle} loading="lazy" tabIndex={-1} aria-hidden="true" />
-                    <a className="swift-preview-link" href={project.previewUrl} target="_blank" rel="noreferrer">OPEN WEBSITE <span>↗</span></a>
+                    <a className="swift-preview-link" href={project.previewUrl} target="_blank" rel="noreferrer">VIEW WEBSITE <span>↗</span></a>
                   </div>
                 )}
                 {(["polihali", "sunjv-polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id)) && project.videoUrl && (
@@ -367,7 +367,6 @@ export default function Home() {
                 <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 <span className="project-status">{project.status}</span>
 
-                {project.id === "swift" && <a className="project-live-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">Visit Swift Supply <span>↗</span></a>}
               </div>
               {project.id === "identity" && <a className="project-card-hit-area" href="/identity-studies/leo" aria-label="Open the LEO complete rebrand case study" />}
               {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}\n              {project.id === "poster-campaigns" && <a className="project-card-hit-area" href="/posters-and-campaigns" aria-label="Open the posters and promotional campaigns gallery" />}
