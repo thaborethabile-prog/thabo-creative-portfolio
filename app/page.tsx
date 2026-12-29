@@ -4,12 +4,12 @@ import { useState } from "react";
 import InteractiveModel from "@/components/InteractiveModel";
 
 const disciplines = [
-  { number: "01", title: "Videography & film", detail: "Footage capture · Documentary · Promotional storytelling" },
-  { number: "02", title: "Video editing & post-production", detail: "Editing · Visual sequencing · Final delivery" },
-  { number: "03", title: "Audio & voiceover production", detail: "Audio creation · Voiceover · Soundtrack" },
-  { number: "04", title: "Photography", detail: "People · Places · Products · Events" },
-  { number: "05", title: "Marketing & visual communication", detail: "Audience-focused content · Clear messaging · Brand consistency" },
-  { number: "06", title: "Graphic design & digital experiences", detail: "Visual identity · Layout · Web and interactive concepts" },
+  { number: "01", title: "Videography & animation", detail: "Filming · Editing · Motion and animated storytelling" },
+  { number: "02", title: "3D art & visualisation", detail: "3D modelling · Digital characters · Visual presentation" },
+  { number: "03", title: "UX/UI design", detail: "User experience · Interface design · Digital product thinking" },
+  { number: "04", title: "Graphic & layout design", detail: "Visual identity · Typography · Editorial and promotional layouts" },
+  { number: "05", title: "Marketing & communication", detail: "Brand messaging · Content · Audience-focused communication" },
+  { number: "06", title: "Photography & post-production", detail: "Image capture · Editing · Audio and finishing" },
 ];
 
 const projects = [
@@ -129,7 +129,7 @@ export default function Home() {
           <h1>Stories worth<br /><em>seeing.</em></h1>
           <div className="hero-bottom">
             <div className="hero-intro-wrap">
-              <p className="hero-intro">I’m Thabo Raliile. I produce visual stories for organisations — from shooting footage to editing the film and creating its audio, voiceover and soundtrack. I also work across photography, design and digital experiences.</p>
+              <p className="hero-intro">I’m Thabo Raliile, a multidisciplinary creative working across video production, 3D art, animation, UX/UI, graphic and layout design, and marketing. I bring ideas to life through visual storytelling and thoughtful digital experiences.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#work">Explore my work <span>↓</span></a>
                 <a className="button button-quiet" href="#contact">Contact me <span>↗</span></a>
@@ -236,7 +236,7 @@ export default function Home() {
             <p className="eyebrow">PRODUCTION & COMMUNICATION SKILLS</p>
             <h2>From the first frame.<br /><em>To the final edit.</em></h2>
           </div>
-          <p className="section-aside">Practical creative capabilities spanning video, audio, photography, design and digital communication.</p>
+          <p className="section-aside">A multidisciplinary skill set spanning visual production, design, digital experiences and marketing communication.</p>
         </div>
         <div className="discipline-list">
           {disciplines.map((item) => (
