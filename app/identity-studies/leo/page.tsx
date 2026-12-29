@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const images = [
   ["Baseball_Cap.png", "Baseball cap"],
   ["Bucket_Hat.png", "Bucket hat"],
@@ -14,7 +16,7 @@ export default function LeoCaseStudy() {
   return (
     <main className="leo-case-page">
       <header className="leo-case-header">
-        <a href="/" className="leo-back-link">← BACK TO PORTFOLIO</a>
+        <Link href="/" className="leo-back-link">← BACK TO PORTFOLIO</Link>
         <span>IDENTITY STUDIES / 01</span>
       </header>
       <section className="leo-case-hero">
@@ -47,10 +49,10 @@ export default function LeoCaseStudy() {
         <div><p className="eyebrow">ABOUT THE CLIENT</p><h2>Connecting<br /><em>Lesotho.</em></h2></div>
         <div>
           <p>LEO provides internet connectivity and technology services in Lesotho, including business connectivity, managed infrastructure, cybersecurity and hosting. The company traces its roots to 1997.</p>
-          <a href="https://leo.co.ls/" target="_blank" rel="noreferrer">VISIT LEO'S WEBSITE ↗</a>
+          <a href="https://leo.co.ls/" target="_blank" rel="noreferrer">VISIT LEO&apos;S WEBSITE ↗</a>
         </div>
       </section>
-      <footer className="leo-case-footer"><a href="/">← BACK TO ALL WORK</a><span>THABO RALIILE · IDENTITY STUDIES</span></footer>
+      <footer className="leo-case-footer"><Link href="/">← BACK TO ALL WORK</Link><span>THABO RALIILE · IDENTITY STUDIES</span></footer>
     </main>
   );
 }
