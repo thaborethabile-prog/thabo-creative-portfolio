@@ -136,6 +136,22 @@ const projects = [
 
 const filters = ["All work", "Film", "Brand & digital", "Design"];
 
+const socialLinks = [
+  { name: "Behance", href: "https://www.behance.net/ThaboRethabile", className: "social-link--behance" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/thabo-raliile-224a58a7/", className: "social-link--linkedin" },
+  { name: "WhatsApp", href: "https://wa.me/26656212535", className: "social-link--whatsapp" },
+];
+
+function SocialIcon({ name }: { name: string }) {
+  if (name === "Behance") {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h7a3.2 3.2 0 0 1 2.1 5.6 3.5 3.5 0 0 1-2.5 5.9H4V6.5Zm3 2.4v2.3h3.3a1.15 1.15 0 1 0 0-2.3H7Zm0 4.6v2.1h3.6a1.05 1.05 0 1 0 0-2.1H7Zm8.2-6.6h5v1.7h-5V6.9Zm5.9 8.4h-5.8c.1 1.1.8 1.7 1.9 1.7.7 0 1.3-.3 1.6-.9h2.1c-.5 1.7-1.9 2.7-3.9 2.7-2.5 0-4.1-1.7-4.1-4.2s1.7-4.2 4.1-4.2 4.1 1.8 4.1 4.3v.6Zm-5.8-1.6h3.5c-.1-1-.7-1.5-1.7-1.5s-1.6.5-1.8 1.5Z" fill="currentColor"/></svg>;
+  }
+  if (name === "LinkedIn") {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 8.4a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.7 10h3v9h-3v-9Zm4.9 0h2.9v1.2h.1c.4-.8 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.5V19h-3v-4.3c0-1 0-2.3-1.5-2.3s-1.8 1.1-1.8 2.2V19h-3v-9Z"/></svg>;
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.3 9.3 0 0 0-8 14.1L3 21.5l5-1.3A9.5 9.5 0 1 0 12 2.5Zm0 16.9c-1.3 0-2.5-.3-3.6-1l-.3-.2-2.9.8.8-2.8-.2-.3A7.4 7.4 0 1 1 12 19.4Zm4.1-5.5c-.2-.1-1.3-.7-1.5-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.8-1.1-.7-.6-1.1-1.3-1.3-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4 1.9.8 2.3.6 2.7.6.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.2-1s-.2-.2-.4-.3Z"/></svg>;
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("All work");
@@ -307,6 +323,20 @@ export default function Home() {
         <h2>Let’s make<br /><em>it matter.</em></h2>
         <p className="contact-lead">I’m open to marketing and communications opportunities, video and content production work, and selected creative collaborations.</p>
         <a className="contact-email" href="mailto:thaborethabile@gmail.com">thaborethabile@gmail.com <span>↗</span></a>
+        <div className="social-links" aria-label="Social and contact links">
+          {socialLinks.map((link) => (
+            <a className={`social-link ${link.className}`} href={link.href} key={link.name} target="_blank" rel="noreferrer" aria-label={`Visit my ${link.name}`}>
+              <span className="social-icon"><SocialIcon name={link.name} /></span>
+              <span>{link.name}</span>
+              <span className="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+          <a className="social-link social-link--phone" href="tel:+26656212535" aria-label="Call +266 5621 2535">
+            <span className="social-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 2.8h2.8c.5 0 .9.3 1 .8l.8 3.3c.1.4 0 .8-.3 1.1L9.1 9.8a14.4 14.4 0 0 0 5.1 5.1l1.8-1.8c.3-.3.7-.4 1.1-.3l3.3.8c.5.1.8.5.8 1v2.8c0 .6-.4 1-1 1C11 18.4 5.6 13 5.6 6.8c0-.6.4-1 1-1Z"/></svg></span>
+            <span>+266 5621 2535</span>
+            <span className="social-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
         <div className="contact-bottom">
           <p>For opportunities, project enquiries or a conversation about creative work, get in touch.</p>
           <a href="mailto:thaborethabile@gmail.com">EMAIL ME ↗</a>
