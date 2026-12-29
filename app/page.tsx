@@ -140,6 +140,9 @@ const socialLinks = [
   { name: "Behance", href: "https://www.behance.net/ThaboRethabile", className: "social-link--behance" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/thabo-raliile-224a58a7/", className: "social-link--linkedin" },
   { name: "WhatsApp", href: "https://wa.me/26656212535", className: "social-link--whatsapp" },
+  { name: "X", href: "https://x.com/thaboraliile", className: "social-link--x" },
+  { name: "Facebook", href: "https://www.facebook.com/thabo.raliile/", className: "social-link--facebook" },
+  { name: "Instagram", href: "https://www.instagram.com/thaboraliile/", className: "social-link--instagram" },
 ];
 
 function SocialIcon({ name }: { name: string }) {
@@ -149,6 +152,9 @@ function SocialIcon({ name }: { name: string }) {
   if (name === "LinkedIn") {
     return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 8.4a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.7 10h3v9h-3v-9Zm4.9 0h2.9v1.2h.1c.4-.8 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.5V19h-3v-4.3c0-1 0-2.3-1.5-2.3s-1.8 1.1-1.8 2.2V19h-3v-9Z"/></svg>;
   }
+  if (name === "X") return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>;
+  if (name === "Facebook") return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.9h3l.5-3.5h-3.5V7.4c0-1 .3-1.7 1.8-1.7h1.9V2.6c-.9-.1-1.8-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.8v2.4H6.6v3.5h3.1V22h3.8Z"/></svg>;
+  if (name === "Instagram") return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor"/></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.3 9.3 0 0 0-8 14.1L3 21.5l5-1.3A9.5 9.5 0 1 0 12 2.5Zm0 16.9c-1.3 0-2.5-.3-3.6-1l-.3-.2-2.9.8.8-2.8-.2-.3A7.4 7.4 0 1 1 12 19.4Zm4.1-5.5c-.2-.1-1.3-.7-1.5-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.8-1.1-.7-.6-1.1-1.3-1.3-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4 1.9.8 2.3.6 2.7.6.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.2-1s-.2-.2-.4-.3Z"/></svg>;
 }
 
@@ -200,6 +206,13 @@ export default function Home() {
               <div className="hero-actions">
                 <a className="button button-primary" href="#work">Explore my work <span>↓</span></a>
                 <a className="button button-quiet" href="#contact">Contact me <span>↗</span></a>
+              </div>
+              <div className="hero-social-links" aria-label="Find me on social media">
+                {socialLinks.map((link) => (
+                  <a className="hero-social-link" href={link.href} key={link.name} target="_blank" rel="noreferrer" aria-label={`Visit my ${link.name}`} title={link.name}>
+                    <SocialIcon name={link.name} />
+                  </a>
+                ))}
               </div>
             </div>
             <a className="circle-link" href="#work" aria-label="Explore selected work"><span>↓</span></a>
