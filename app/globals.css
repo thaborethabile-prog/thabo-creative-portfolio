@@ -568,14 +568,17 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   position:absolute;
   inset:0;
   overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   background:#dcefe6;
 }
 .identity-art--moscet .moscet-card-artwork{
   display:block;
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
+  position:relative;
+  inset:auto;
+  width:82%;
+  height:78%;
   object-fit:contain;
   object-position:center;
   border:0;
