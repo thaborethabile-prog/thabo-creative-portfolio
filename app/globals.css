@@ -226,10 +226,10 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
 .project-art--swift{background:#f5f3ee;padding:0}
 .swift-live-preview{position:absolute;inset:0;overflow:hidden;background:#f5f3ee}
 .swift-live-preview iframe{display:block;width:200%;height:720px;border:0;transform:scale(.5);transform-origin:top left;pointer-events:none;background:#f5f3ee}
-.swift-preview-link{position:absolute;right:15px;bottom:15px;z-index:3;display:inline-flex;align-items:center;gap:12px;padding:11px 14px;background:#171a16;color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.1em;border:1px solid rgba(255,255,255,.24)}
+.swift-preview-link{position:absolute;right:15px;top:15px;bottom:auto;z-index:3;display:inline-flex;align-items:center;gap:12px;padding:11px 14px;background:#171a16;color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.1em;border:1px solid rgba(255,255,255,.24)}
 .swift-preview-link span,.project-live-link span{color:var(--acid)}
 .project-live-link{display:inline-flex;align-items:center;gap:12px;margin-top:17px;padding-bottom:8px;border-bottom:1px solid rgba(213,243,106,.5);font-size:11px}
-@media(max-width:800px){.swift-live-preview iframe{height:720px}.swift-preview-link{right:10px;bottom:10px;padding:10px 11px;font-size:8px}}
+@media(max-width:800px){.swift-live-preview iframe{height:720px}.swift-preview-link{right:10px;top:10px;bottom:auto;padding:10px 11px;font-size:8px}}
 
 
 /* Tighten the mobile hero so the CTA doesn't float above an oversized empty area. */
