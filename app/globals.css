@@ -796,12 +796,17 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
 
 
 
-/* Swift brand identity and promotional design case study */
-.project-art--swift-brand{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#f6f8fa 0%,#dce6ee 58%,#aebfce 100%)}
-.identity-art--swift-brand{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:9%;background:radial-gradient(ellipse at 50% 38%,#f7f9fb 0%,#e1eaf1 58%,#b9c9d6 100%)}
-.swift-brand-logo-panel{width:74%;height:70%;display:grid;place-items:center;background:#f8fafb;border:1px solid rgba(20,54,84,.1);box-shadow:0 18px 48px rgba(21,49,72,.13);padding:8%}
-.swift-brand-logo-panel img{display:block;width:100%;height:100%;object-fit:contain}
-.swift-brand-card-label{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:#31536d;text-align:center}
+/* Swift card: brand mark paired with the actual campaign artwork */
+.project-art--swift-brand{position:relative;overflow:hidden;background:#0c1e31}
+.identity-art--swift-brand{position:absolute;inset:0;overflow:hidden;padding:6.5%;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 78% 44%,#244c6d 0%,#142e47 48%,#091827 100%);color:#f5f7fa}
+.swift-brand-card-top{height:18%;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.swift-brand-card-top img{display:block;width:31%;height:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 10px rgba(0,0,0,.12))}
+.swift-brand-card-top span,.swift-brand-card-bottom span{font-family:var(--mono);font-size:clamp(6px,.62vw,8px);line-height:1.55;letter-spacing:.17em;text-align:right;color:#b9cbd9}
+.swift-brand-poster-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2% 8% 3%}
+.swift-brand-poster-main{position:relative;z-index:1;height:88%;max-width:57%;width:auto;object-fit:contain;box-shadow:0 18px 42px rgba(0,0,0,.34);transform:rotate(-3deg);border:5px solid rgba(255,255,255,.92)}
+.swift-brand-poster-side{position:absolute;z-index:2;right:8%;bottom:7%;height:67%;max-width:42%;width:auto;object-fit:contain;box-shadow:0 14px 34px rgba(0,0,0,.38);transform:rotate(5deg);border:4px solid rgba(255,255,255,.95)}
+.swift-brand-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:3;border-top:1px solid rgba(210,229,243,.24);padding-top:10px}
+.swift-brand-card-bottom b{font-size:clamp(12px,1.6vw,20px);font-weight:600;letter-spacing:.12em;color:#fff}
 .swift-case-hero{background:linear-gradient(135deg,#eaf0f4,#dce6ed)}
 .swift-case-logo{width:min(260px,55vw);height:110px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:32px}
 .swift-case-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
@@ -809,9 +814,10 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
 .swift-gallery-image img{object-fit:contain}
 .swift-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){
- .identity-art--swift-brand{gap:10px}
- .swift-brand-logo-panel{width:82%;height:66%}
- .swift-brand-card-label{font-size:6px}
+ .swift-brand-card-top img{width:36%}
+ .swift-brand-card-top span,.swift-brand-card-bottom span{font-size:5px}
+ .swift-brand-poster-main{max-width:64%;height:83%}
+ .swift-brand-poster-side{right:5%;height:61%;max-width:43%}
  .swift-case-logo{height:82px;margin-bottom:24px}
  .swift-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
