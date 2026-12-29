@@ -243,8 +243,8 @@ export default function Home() {
         </button>
         <nav className={menuOpen ? "main-nav main-nav--open" : "main-nav"} aria-label="Main navigation">
           <a href="#work" onClick={closeMenu}>Work</a>
-          <a href="#about" onClick={closeMenu}>Approach</a>
-          <a href="#capabilities" onClick={closeMenu}>Capabilities</a>
+          <a href="/approach" onClick={closeMenu}>Approach</a>
+          <a href="/capabilities" onClick={closeMenu}>Capabilities</a>
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Get in touch <span>↗</span></a>
         </nav>
       </header>
