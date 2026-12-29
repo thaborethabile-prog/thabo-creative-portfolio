@@ -6,11 +6,13 @@ const images = [
   ["Infaith flyer design by Thabo Raliile.jpg", "Infaith flyer"],
   ["Magazine ad.jpg", "Magazine advertisement"],
   ["Untitled-5.jpg", "Promotional poster"],
+  ["Wellness Pharmacy Poster.jpg", "Wellness Pharmacy promotional poster"],
   ["addiction workshop.jpg", "Addiction workshop flyer"],
   ["black-diamond-gif.gif", "Black Diamond animated promotion"],
   ["poster 1 (2).jpg", "Event poster"],
   ["preparty.jpg", "Pre-party promotion"],
   ["youth chillas.jpg", "Youth Chillas poster"],
+  ["boobz.jpg", "Boobz promotional poster"],
 ];
 
 const imagePath = (file: string) => `/projects/posters-and-campaigns/${encodeURIComponent(file)}`;
@@ -29,7 +31,7 @@ export default function PostersAndCampaignsPage() {
         <div className="leo-case-facts">
           <div><span>DISCIPLINE</span><strong>Graphic design</strong></div>
           <div><span>FORMATS</span><strong>Posters, flyers & GIF</strong></div>
-          <div><span>COLLECTION</span><strong>10 selected pieces</strong></div>
+          <div><span>COLLECTION</span><strong>12 selected pieces</strong></div>
         </div>
       </section>
       <section className="leo-gallery-section posters-gallery-section">
