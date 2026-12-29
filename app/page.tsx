@@ -50,6 +50,18 @@ const projects = [
     tags: ["2D animation", "Motion design", "Sound design", "Advertising", "Renewable energy"],
   },
   {
+    id: "fashion-ad",
+    index: "04",
+    category: "Self-promotion · Fashion advert",
+    title: "Creative Services — Fashion Advert",
+    description: "A self-promotional advert for my creative services, using stock footage to build a fashion-led visual presentation.",
+    role: "Edited the video and composed the instrumental soundtrack.",
+    status: "Self-promotional advert · Video editing & music",
+    className: "project-art project-art--film",
+    videoUrl: "/videos/fashion%20ad_x264.mp4",
+    tags: ["Video editing", "Music composition", "Soundtrack", "Advertising", "Stock footage"],
+  },
+  {
     id: "swift",
     index: "04",
     category: "Brand & digital experience",
@@ -107,7 +119,7 @@ export default function Home() {
   const visibleProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
     if (activeFilter === "Brand & digital") return ["swift", "swift-marketplace", "wix-portfolio"].includes(project.id);
-    if (activeFilter === "Film") return ["polihali", "maluti", "moscet"].includes(project.id);
+    if (activeFilter === "Film") return ["polihali", "maluti", "moscet", "fashion-ad"].includes(project.id);
     return project.id === "identity";
   });
 
@@ -194,7 +206,7 @@ export default function Home() {
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <div className={project.className}>
-                <span className="art-index">{project.index} / 07</span>
+                <span className="art-index">{project.index} / 08</span>
                 {project.id === "swift" && (
                   <div className="swift-live-preview">
                     <iframe src="https://swift-supply.vercel.app/" title="Live preview of the Swift Supply homepage" loading="lazy" tabIndex={-1} aria-hidden="true" />
@@ -207,13 +219,13 @@ export default function Home() {
                     <a className="swift-preview-link" href={project.previewUrl} target="_blank" rel="noreferrer">OPEN WEBSITE <span>↗</span></a>
                   </div>
                 )}
-                {(["polihali", "maluti", "moscet"].includes(project.id)) && project.videoUrl && (
+                {(["polihali", "maluti", "moscet", "fashion-ad"].includes(project.id)) && project.videoUrl && (
                   <div className="film-video-wrap">
                     <video controls playsInline preload="metadata" aria-label={project.title}>
                       <source src={project.videoUrl} type="video/mp4" />
                       Your browser does not support HTML video.
                     </video>
-                    <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : project.id === "moscet" ? "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT" : "SINOHYDRO · LESOTHO"}</span>
+                    <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : project.id === "moscet" ? "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT" : project.id === "fashion-ad" ? "CREATIVE SERVICES · FASHION ADVERT" : "SINOHYDRO · LESOTHO"}</span>
                   </div>
                 )}
                 {project.id === "identity" && <div className="identity-art"><span>FORM / FUNCTION</span><strong>MAKE<br /><i>YOUR</i><br />MARK.</strong><small>IDENTITY EXPLORATIONS</small></div>}
