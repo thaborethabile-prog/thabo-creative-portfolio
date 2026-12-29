@@ -561,3 +561,30 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
  .identity-art--moscet .moscet-poster--back-right{right:-11%}
  .identity-art--moscet .moscet-poster--front{left:19%;width:62%}
 }
+
+
+/* Full-card campaign artwork for the Moscet identity-study tile. */
+.identity-art--moscet{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:#dcefe6;
+}
+.identity-art--moscet .moscet-card-artwork{
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  transform:none;
+  transition:transform .55s ease,filter .55s ease;
+}
+.project-card--clickable:hover .identity-art--moscet .moscet-card-artwork{
+  transform:scale(1.035);
+  filter:saturate(1.06);
+}
