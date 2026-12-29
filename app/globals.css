@@ -360,3 +360,10 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   .project-card:nth-child(3n) .project-art{aspect-ratio:16 / 10;height:auto}
   .swift-preview-link{font-size:8px;right:9px;bottom:9px}
 }
+
+
+/* Featured Sinohydro documentary video */
+.project-art--film{background:#101915}
+.film-video-wrap{position:absolute;inset:0;background:#080b09;overflow:hidden}
+.film-video-wrap video{display:block;width:100%;height:100%;object-fit:contain;background:#080b09}
+.film-video-label{position:absolute;top:15px;right:16px;z-index:2;padding:8px 10px;background:rgba(10,14,11,.76);border:1px solid rgba(255,255,255,.22);color:#f0eee8;font-family:var(--mono);font-size:8px;letter-spacing:.13em;pointer-events:none}
