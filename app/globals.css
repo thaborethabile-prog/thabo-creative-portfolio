@@ -581,10 +581,12 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   border:0;
   border-radius:0;
   box-shadow:none;
-  transform:none;
+  /* Enlarge the artwork within the clipped card to crop away the grey
+     mockup margins on the right and bottom, keeping the design centred. */
+  transform:scale(1.34);
   transition:transform .55s ease,filter .55s ease;
 }
 .project-card--clickable:hover .identity-art--moscet .moscet-card-artwork{
-  transform:scale(1.035);
+  transform:scale(1.39);
   filter:saturate(1.06);
 }
