@@ -24,6 +24,30 @@ const projects = [
     tags: ["Brand thinking", "Digital experience", "Product visualisation"],
   },
   {
+    id: "swift-marketplace",
+    index: "02",
+    category: "E-commerce · Web application",
+    title: "Swift Marketplace",
+    description: "A Lesotho-focused online marketplace concept bringing independent sellers, product discovery and shopping into one digital experience.",
+    status: "Development website · Open live preview",
+    className: "project-art project-art--web",
+    previewUrl: "https://swift-dev-3d3ae.web.app/",
+    previewTitle: "Swift Marketplace development homepage",
+    tags: ["Web application", "E-commerce", "Digital product"],
+  },
+  {
+    id: "wix-portfolio",
+    index: "03",
+    category: "Personal website · Brand experience",
+    title: "Thabo Raliile — Creative & Brand Portfolio",
+    description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
+    status: "Published website · Earlier portfolio",
+    className: "project-art project-art--web",
+    previewUrl: "https://thaborethabile.wixsite.com/website",
+    previewTitle: "Thabo Raliile Wix portfolio homepage",
+    tags: ["Website design", "Personal branding", "Portfolio"],
+  },
+  {
     id: "polihali",
     index: "02",
     category: "Documentary & communication",
@@ -53,7 +77,7 @@ export default function Home() {
 
   const visibleProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
-    if (activeFilter === "Brand & digital") return project.id === "swift";
+    if (activeFilter === "Brand & digital") return ["swift", "swift-marketplace", "wix-portfolio"].includes(project.id);
     if (activeFilter === "Film") return project.id === "polihali";
     return project.id === "identity";
   });
@@ -141,25 +165,17 @@ export default function Home() {
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <div className={project.className}>
-                <span className="art-index">{project.index} / 03</span>
+                <span className="art-index">{project.index} / {project.id === "swift" || project.id === "swift-marketplace" || project.id === "wix-portfolio" ? "05" : "03"}</span>
                 {project.id === "swift" && (
                   <div className="swift-live-preview">
-                    <iframe
-                      src="https://swift-supply.vercel.app/"
-                      title="Live preview of the Swift Supply homepage"
-                      loading="lazy"
-                      tabIndex={-1}
-                      aria-hidden="true"
-                    />
-                    <a
-                      className="swift-preview-link"
-                      href="https://swift-supply.vercel.app/"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Open the live Swift Supply website in a new tab"
-                    >
-                      VIEW LIVE WEBSITE <span>↗</span>
-                    </a>
+                    <iframe src="https://swift-supply.vercel.app/" title="Live preview of the Swift Supply homepage" loading="lazy" tabIndex={-1} aria-hidden="true" />
+                    <a className="swift-preview-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">VIEW LIVE WEBSITE <span>↗</span></a>
+                  </div>
+                )}
+                {project.previewUrl && (
+                  <div className="swift-live-preview">
+                    <iframe src={project.previewUrl} title={project.previewTitle} loading="lazy" tabIndex={-1} aria-hidden="true" />
+                    <a className="swift-preview-link" href={project.previewUrl} target="_blank" rel="noreferrer">OPEN WEBSITE <span>↗</span></a>
                   </div>
                 )}
                 {project.id === "polihali" && <div className="film-art"><span>FIELD NOTES / LESOTHO</span><strong>LAND.<br />PEOPLE.<br /><em>CONNECTION.</em></strong><small>A STORY IN PROGRESS</small></div>}
