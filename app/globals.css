@@ -591,3 +591,116 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
   transform:none;
   filter:saturate(1.04);
 }
+
+
+/* Moscet card: premium editorial campaign presentation */
+.project-art--moscet{
+  position:relative;
+  overflow:hidden;
+  background:#123d32;
+  isolation:isolate;
+}
+.identity-art--moscet{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, .92fr);
+  align-items:center;
+  gap:5%;
+  padding:7% 8%;
+  overflow:hidden;
+  color:#f4f0e5;
+  background:
+    radial-gradient(ellipse at 14% 18%,rgba(196,221,166,.13),transparent 38%),
+    linear-gradient(115deg,#153f34 0%,#10372e 58%,#0b2c25 100%);
+}
+.identity-art--moscet::before{
+  content:"";
+  position:absolute;
+  width:42%;
+  aspect-ratio:1;
+  right:-13%;
+  bottom:-48%;
+  border:1px solid rgba(224,239,209,.14);
+  border-radius:50%;
+  box-shadow:0 0 0 28px rgba(224,239,209,.025),0 0 0 58px rgba(224,239,209,.02);
+  pointer-events:none;
+}
+.identity-art--moscet .moscet-editorial-poster{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:88%;
+  min-height:0;
+  padding:7px;
+  background:#f2eee2;
+  box-shadow:0 18px 42px rgba(0,0,0,.25);
+  transform:rotate(-2deg);
+  transition:transform .4s ease,box-shadow .4s ease;
+}
+.identity-art--moscet .moscet-card-artwork{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  background:#f2eee2;
+}
+.identity-art--moscet .moscet-editorial-copy{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:clamp(9px,1.4vw,18px);
+  min-width:0;
+}
+.identity-art--moscet .moscet-editorial-copy span,
+.identity-art--moscet .moscet-editorial-copy small{
+  display:block;
+  color:#c4d8bd;
+  font-family:var(--mono);
+  font-size:clamp(6px,.72vw,9px);
+  letter-spacing:.16em;
+  line-height:1.6;
+}
+.identity-art--moscet .moscet-editorial-copy strong{
+  display:block;
+  color:#f4f0e5;
+  font-size:clamp(23px,4.2vw,57px);
+  font-weight:500;
+  letter-spacing:-.075em;
+  line-height:.94;
+}
+.identity-art--moscet .moscet-editorial-copy strong em{
+  color:#d5ed9a;
+  font-family:var(--serif);
+  font-weight:500;
+}
+.identity-art--moscet .moscet-editorial-copy small{
+  padding-top:10px;
+  border-top:1px solid rgba(235,240,220,.3);
+}
+.identity-art--moscet .moscet-editorial-mark{
+  position:absolute;
+  right:3%;
+  bottom:2%;
+  color:rgba(235,240,220,.13);
+  font-family:var(--serif);
+  font-size:clamp(40px,8vw,100px);
+  line-height:1;
+  pointer-events:none;
+}
+.project-card--clickable:hover .identity-art--moscet .moscet-editorial-poster{
+  transform:rotate(0) translateY(-3px);
+  box-shadow:0 23px 48px rgba(0,0,0,.32);
+}
+@media(max-width:700px){
+  .identity-art--moscet{gap:5%;padding:7%}
+  .identity-art--moscet .moscet-editorial-poster{height:82%;padding:5px}
+  .identity-art--moscet .moscet-editorial-copy{gap:9px}
+  .identity-art--moscet .moscet-editorial-copy strong{font-size:clamp(24px,7vw,39px)}
+  .identity-art--moscet .moscet-editorial-copy span,
+  .identity-art--moscet .moscet-editorial-copy small{font-size:6px;letter-spacing:.1em}
+}
