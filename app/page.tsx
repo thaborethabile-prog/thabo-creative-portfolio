@@ -258,7 +258,7 @@ export default function Home() {
 
         <div className="project-grid">
           {visibleProjects.map((project) => (
-            <article className="project-card" key={project.id}>
+            <article className={project.id === "identity" ? "project-card project-card--clickable" : "project-card"} key={project.id}>
               <div className={project.className}>
                 <span className="art-index">{project.index} / 10</span>
                 {project.id === "swift" && (
@@ -285,7 +285,7 @@ export default function Home() {
                 {project.id === "identity" && (
                   <div className="identity-art identity-art--leo">
                     <img src="/projects/identity-studies/Leo/Mug.png" alt="LEO branded mug mockup" />
-                    <div><span>IDENTITY / APPLICATION</span><strong>LEO</strong><small>LESOTHO · TECHNOLOGY & CONNECTIVITY</small></div>
+                    <div><span>BRAND IDENTITY</span><small>TECHNOLOGY & CONNECTIVITY · LESOTHO</small><b>VIEW CASE STUDY ↗</b></div>
                   </div>
                 )}
                 <span className="art-category">{project.category}</span>
@@ -296,37 +296,10 @@ export default function Home() {
                 {project.role && <p className="project-role">{project.role}</p>}
                 <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 <span className="project-status">{project.status}</span>
-                {project.id === "identity" && (
-                  <div className="identity-case-study">
-                    <div className="identity-case-intro">
-                      <span className="identity-kicker">01 / BRAND APPLICATIONS</span>
-                      <h4>A connected identity, across the details.</h4>
-                      <p>LEO provides internet connectivity and technology services in Lesotho, including business connectivity, managed infrastructure, cybersecurity and hosting. Its local roots date back to 1997.</p>
-                      <a href="https://leo.co.ls/" target="_blank" rel="noreferrer">Explore LEO <span>↗</span></a>
-                    </div>
-                    <div className="identity-gallery">
-                      {[
-                        ["Baseball_Cap.png", "Baseball cap"],
-                        ["Bucket_Hat.png", "Bucket hat"],
-                        ["Calendar.png", "Calendar"],
-                        ["Lanyard.png", "Lanyard"],
-                        ["Mug.png", "Branded mug"],
-                        ["Note_Book.png", "Notebook"],
-                        ["Pen.png", "Pen"],
-                        ["flash drive.png", "Flash drive"],
-                        ["polo shirt design.png", "Polo shirt"],
-                      ].map(([file, label]) => (
-                        <figure className="identity-gallery-item" key={file}>
-                          <img src={`/projects/identity-studies/Leo/${encodeURIComponent(file)}`} alt={`LEO branded ${label.toLowerCase()} design`} loading="lazy" />
-                          <figcaption>{label}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                    <p className="identity-credit">A complete rebrand expressed through branded merchandise and corporate touchpoints.</p>
-                  </div>
-                )}
+
                 {project.id === "swift" && <a className="project-live-link" href="https://swift-supply.vercel.app/" target="_blank" rel="noreferrer">Visit Swift Supply <span>↗</span></a>}
               </div>
+              {project.id === "identity" && <a className="project-card-hit-area" href="/identity-studies/leo" aria-label="Open the LEO complete rebrand case study" />}
             </article>
           ))}
         </div>
