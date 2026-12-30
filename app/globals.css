@@ -992,3 +992,31 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.065em}
  .capability-main li{font-size:11px}
  .inner-cta h2{font-size:58px}
 }
+
+
+/* CV card: show the first page of the actual PDF as its thumbnail. */
+.project-art--cv{background:#e8e7df}
+.identity-art--cv{inset:0;padding:0;display:block;background:#e8e7df;transform:none;box-shadow:none}
+.identity-art--cv:before{display:none}
+.cv-card-preview{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f4f2eb;pointer-events:none}
+.cv-card-preview-caption{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:linear-gradient(0deg,rgba(12,16,13,.96),rgba(12,16,13,.76));color:#f2f0e8;font:8px var(--mono);letter-spacing:.12em}
+.cv-card-preview-caption b{font-weight:500;color:var(--acid);white-space:nowrap;transition:transform .2s ease}
+.project-card--clickable .project-card-hit-area{z-index:8}
+.project-card--clickable:hover .cv-card-preview-caption b{transform:translate(2px,-2px)}
+
+/* Dedicated CV reader page. */
+.cv-page-heading{padding:78px 10vw 42px;background:radial-gradient(ellipse at 80% 35%,rgba(116,126,78,.15),transparent 38%),#11120f}
+.cv-page-heading h1{font-size:clamp(56px,8vw,100px);line-height:.92;letter-spacing:-.08em;font-weight:500;margin:22px 0}
+.cv-page-heading h1 em{font-family:var(--serif);font-weight:500;color:var(--acid)}
+.cv-page-heading>p:not(.eyebrow){font-size:14px;color:var(--muted);line-height:1.7}
+.cv-page-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.cv-document-wrap{padding:0 10vw 90px;background:#11120f}
+.cv-document{display:block;width:100%;height:min(1150px,calc(100vh - 160px));min-height:720px;border:1px solid rgba(240,238,232,.15);background:#e9e7df}
+.cv-page-footer{border-top:1px solid var(--line)}
+.cv-page-footer a{color:#c9c6bd}
+@media(max-width:800px){
+ .cv-page-heading{padding:62px 7vw 32px}
+ .cv-document-wrap{padding:0 4vw 60px}
+ .cv-document{height:78vh;min-height:580px}
+ .cv-page-footer{gap:16px}
+}
