@@ -312,7 +312,7 @@ export default function Home() {
 
         <div className="project-grid">
           {visibleProjects.map((project) => (
-            <article className={["identity", "moscet-campaign", "swift-brand", "poster-campaigns"].includes(project.id) ? "project-card project-card--clickable" : "project-card"} key={project.id}>
+            <article className={["identity", "moscet-campaign", "swift-brand", "poster-campaigns", "cv"].includes(project.id) ? "project-card project-card--clickable" : "project-card"} key={project.id}>
               <div className={project.className}>
                 <span className="art-index">{project.index} / 10</span>
                 {project.id === "swift" && (
@@ -374,10 +374,9 @@ export default function Home() {
                   </div>
                 )}
                 {project.id === "cv" && (
-                  <div className="identity-art identity-art--cv" aria-label="Download Thabo Raliile curriculum vitae PDF">
-                    <div className="cv-card-top"><span>THABO RALIILE</span><span>PROFILE / 2026</span></div>
-                    <div className="cv-card-main"><span className="cv-card-index">14</span><div><small>PROFESSIONAL PROFILE</small><strong>Curriculum<br /><em>Vitae.</em></strong><p>Experience · Skills · Selected work</p></div></div>
-                    <div className="cv-card-bottom"><span>CURRICULUM VITAE · PDF</span><b>DOWNLOAD CV ↗</b></div>
+                  <div className="identity-art identity-art--cv" aria-label="Preview of Thabo Raliile's curriculum vitae">
+                    <iframe className="cv-card-preview" src="/documents/Thabo%20Raliile%20CV.pdf#page=1&view=FitH&toolbar=0&navpanes=0" title="First page preview of Thabo Raliile's CV" tabIndex={-1} aria-hidden="true" />
+                    <div className="cv-card-preview-caption"><span>THABO RALIILE · CURRICULUM VITAE</span><b>OPEN CV ↗</b></div>
                   </div>
                 )}
                 {project.id === "identity" && (
@@ -396,7 +395,7 @@ export default function Home() {
                 <span className="project-status">{project.status}</span>
 
               </div>
-              {project.id === "cv" && <a className="project-card-hit-area" href="/documents/Thabo%20Raliile%20CV.pdf" download="Thabo-Raliile-CV.pdf" aria-label="Download Thabo Raliile CV as a PDF" />}
+              {project.id === "cv" && <a className="project-card-hit-area" href="/cv" aria-label="Open Thabo Raliile CV page" />}
               {project.id === "identity" && <a className="project-card-hit-area" href="/identity-studies/leo" aria-label="Open the LEO complete rebrand case study" />}
               {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}
               {project.id === "poster-campaigns" && <a className="project-card-hit-area" href="/posters-and-campaigns" aria-label="Open the posters and promotional campaigns gallery" />}
