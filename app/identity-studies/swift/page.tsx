@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { optimised } from "@/lib/image";
 
 const images = [
   ["Swift Logo blue.png", "Swift logo"],
@@ -41,7 +42,7 @@ export default function SwiftCaseStudy() {
           {images.map(([file, label]) => (
             <figure className="leo-gallery-card" key={file}>
               <div className="leo-gallery-image swift-gallery-image">
-                <img src={imagePath(file)} alt={`Swift brand project: ${label}`} loading="lazy" />
+                <img src={optimised(`/projects/identity-studies/Swift/${file}`)} alt={`Swift brand project: ${label}`} loading="lazy" />
               </div>
               <figcaption>{label}</figcaption>
             </figure>

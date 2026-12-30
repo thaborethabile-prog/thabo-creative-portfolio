@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import InteractiveModel from "@/components/InteractiveModel";
+import { optimised } from "@/lib/image";
 
 const disciplines = [
   { number: "01", title: "Videography & animation", detail: "Filming · Editing · Motion and animated storytelling" },
@@ -15,7 +16,6 @@ const disciplines = [
 const projects = [
   {
     id: "polihali",
-    index: "01",
     category: "Corporate documentary · Infrastructure in Lesotho",
     title: "The Light That Mends the Canyon",
     description: "A corporate documentary for Sinohydro, showcasing its contribution to Lesotho through the Metolong Dam, Polihali Dam and the A2 Main South 1 road connecting Maseru and Mafeteng.",
@@ -27,7 +27,6 @@ const projects = [
   },
   {
     id: "maluti",
-    index: "02",
     category: "Promotional film · Agriculture & trade",
     title: "Maluti Wool & Mohair",
     description: "A promotional film for Maluti Wool & Mohair Centre, based in Masianokeng, Maseru. The story celebrates Lesotho’s wool and mohair industry and the company’s role in helping local farmers trade their natural fibres.",
@@ -39,7 +38,6 @@ const projects = [
   },
   {
     id: "moscet",
-    index: "03",
     category: "Animated advert · Renewable energy",
     title: "Moscet Renewable Energy",
     description: "A short animated advertisement promoting solar geysers for Moscet Renewable Energy.",
@@ -51,7 +49,6 @@ const projects = [
   },
   {
     id: "fashion-ad",
-    index: "04",
     category: "Self-promotion · Fashion advert",
     title: "Creative Services — Fashion Advert",
     description: "A self-promotional advert for my creative services, using stock footage to build a fashion-led visual presentation.",
@@ -63,7 +60,6 @@ const projects = [
   },
   {
     id: "food-ad",
-    index: "05",
     category: "Self-promotion · Food & hospitality advert",
     title: "Creative Services — Food Business Advert",
     description: "A self-promotional advert for my creative services, using stock footage to speak to food businesses and the food industry.",
@@ -75,7 +71,6 @@ const projects = [
   },
   {
     id: "sunjv-polihali",
-    index: "06",
     category: "Corporate film · Infrastructure in Lesotho",
     title: "Polihali Dam — S.U.N J.V.",
     description: "A film produced for S.U.N J.V. showcasing the Polihali Dam project and presenting it to both Chinese and Basotho audiences.",
@@ -87,7 +82,6 @@ const projects = [
   },
   {
     id: "swift",
-    index: "07",
     category: "Brand & digital experience",
     title: "Swift Supply",
     description: "A B2B branding studio concept where businesses can preview custom merchandise, personalise a ceramic mug in 3D and request bulk quotes. It brings product customisation and brand presentation into one digital experience.",
@@ -98,7 +92,6 @@ const projects = [
   },
   {
     id: "swift-brand",
-    index: "12",
     category: "Brand identity · Promotional design",
     title: "Swift — Brand & Promotional Design",
     description: "A visual brand presentation bringing together the Swift logo, promotional poster designs, signage and supporting brand imagery.",
@@ -109,7 +102,6 @@ const projects = [
   },
   {
     id: "swift-marketplace",
-    index: "08",
     category: "E-commerce · Web application",
     title: "Swift Marketplace",
     description: "A Lesotho-focused online marketplace concept bringing independent sellers, product discovery and shopping into one digital experience.",
@@ -122,7 +114,6 @@ const projects = [
   },
   {
     id: "identity",
-    index: "09",
     category: "Brand identity · Technology & connectivity",
     title: "LEO — Complete Brand Rebrand",
     description: "A complete rebrand for LEO, a Lesotho-based internet service provider and technology partner. The identity is carried across a coordinated range of branded merchandise and everyday business touchpoints.",
@@ -133,7 +124,6 @@ const projects = [
   },
   {
     id: "moscet-campaign",
-    index: "10",
     category: "Social media campaign · Renewable energy",
     title: "Moscet — Renewable Energy Campaign",
     description: "A series of weekly promotional social media adverts created to market renewable energy technologies sold by Moscet, a renewable energy company based in Lesotho.",
@@ -144,7 +134,6 @@ const projects = [
   },
   {
     id: "poster-campaigns",
-    index: "13",
     category: "Event posters · Promotional campaigns",
     title: "Posters & Promotional Campaigns",
     description: "A selection of standalone event posters, promotional flyers and campaign artwork spanning different subjects and audiences.",
@@ -155,7 +144,6 @@ const projects = [
   },
   {
     id: "cv",
-    index: "14",
     category: "Professional profile · Downloadable CV",
     title: "Curriculum Vitae",
     description: "A concise overview of my experience, creative disciplines, professional capabilities and selected work.",
@@ -166,7 +154,6 @@ const projects = [
   },
   {
     id: "wix-portfolio",
-    index: "11",
     category: "Personal website · Brand experience",
     title: "Earlier creative portfolio",
     description: "An earlier personal portfolio presenting brand identity work, promotional design and creative projects.",
@@ -178,6 +165,31 @@ const projects = [
     tags: ["Website design", "Personal branding", "Portfolio"],
   },
 ];
+
+const projectNumber = (id: string) => String(projects.findIndex((project) => project.id === id) + 1).padStart(2, "0");
+
+const videoLabels: Record<string, string> = {
+  polihali: "SINOHYDRO · LESOTHO",
+  maluti: "MALUTI WOOL & MOHAIR · LESOTHO",
+  moscet: "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT",
+  "fashion-ad": "CREATIVE SERVICES · FASHION ADVERT",
+  "food-ad": "CREATIVE SERVICES · FOOD BUSINESS ADVERT",
+  "sunjv-polihali": "S.U.N J.V. · POLIHALI DAM · LESOTHO",
+};
+
+const caseStudies: Record<string, { href: string; label: string }> = {
+  cv: { href: "/cv", label: "Open Thabo Raliile CV page" },
+  identity: { href: "/identity-studies/leo", label: "Open the LEO complete rebrand case study" },
+  "moscet-campaign": { href: "/identity-studies/moscet", label: "Open the Moscet renewable energy campaign case study" },
+  "poster-campaigns": { href: "/posters-and-campaigns", label: "Open the posters and promotional campaigns gallery" },
+  "swift-brand": { href: "/identity-studies/swift", label: "Open the Swift brand and promotional design case study" },
+};
+
+const externalSites: Record<string, string> = {
+  swift: "https://swift-supply.vercel.app/",
+  "swift-marketplace": "https://swift-dev-3d3ae.web.app/",
+  "wix-portfolio": "https://thaborethabile.wixsite.com/website",
+};
 
 const filters = ["All work", "Film", "Brand & digital", "Design"];
 
@@ -225,6 +237,13 @@ export default function Home() {
   });
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
     <main>
@@ -308,13 +327,17 @@ export default function Home() {
               {filter}
             </button>
           ))}
+          {disciplineProjectIds[activeFilter] && (
+            <button type="button" className="filter-chip filter-chip--active" onClick={() => setActiveFilter("All work")} aria-label={`Clear filter: ${activeFilter}`}>
+              {activeFilter} ✕
+            </button>
+          )}
         </div>
 
         <div className="project-grid">
           {visibleProjects.map((project) => (
-            <article className={["identity", "moscet-campaign", "swift-brand", "poster-campaigns", "cv"].includes(project.id) ? "project-card project-card--clickable" : "project-card"} key={project.id}>
+            <article className={caseStudies[project.id] ? "project-card project-card--clickable" : "project-card"} key={project.id}>
               <div className={project.className}>
-                <span className="art-index">{project.index} / 10</span>
                 {project.id === "swift" && (
                   <div className="swift-live-preview">
                     <iframe src="https://swift-supply.vercel.app/" title="Live preview of the Swift Supply homepage" loading="lazy" tabIndex={-1} aria-hidden="true" />
@@ -333,13 +356,13 @@ export default function Home() {
                       <source src={project.videoUrl} type="video/mp4" />
                       Your browser does not support HTML video.
                     </video>
-                    <span className="film-video-label">{project.id === "maluti" ? "MALUTI WOOL & MOHAIR · LESOTHO" : project.id === "moscet" ? "MOSCET RENEWABLE ENERGY · SOLAR GEYSER ADVERT" : project.id === "fashion-ad" ? "CREATIVE SERVICES · FASHION ADVERT" : project.id === "food-ad" ? "CREATIVE SERVICES · FOOD BUSINESS ADVERT" : project.id === "sunjv-polihali" ? "S.U.N J.V. · POLIHALI DAM · LESOTHO" : "SINOHYDRO · LESOTHO"}</span>
+                    <span className="film-video-label">{videoLabels[project.id]}</span>
                   </div>
                 )}
                 {project.id === "moscet-campaign" && (
                   <div className="identity-art identity-art--moscet" aria-label="Editorial presentation of the Moscet renewable energy campaign">
                     <div className="moscet-editorial-poster">
-                      <img className="moscet-card-artwork" src="/projects/identity-studies/Moscet/New%20geyzer%20flyer.jpg" alt="Moscet solar geyser promotional campaign artwork" />
+                      <img className="moscet-card-artwork" src={optimised("/projects/identity-studies/Moscet/New geyzer flyer.jpg", 640)} alt="Moscet solar geyser promotional campaign artwork" />
                     </div>
                     <div className="moscet-editorial-copy">
                       <span className="moscet-editorial-kicker">RENEWABLE ENERGY <i /> LESOTHO</span>
@@ -352,12 +375,12 @@ export default function Home() {
                 {project.id === "swift-brand" && (
                   <div className="identity-art identity-art--swift-brand" aria-label="Swift brand identity and promotional poster collection">
                     <div className="swift-brand-card-top">
-                      <img src="/projects/identity-studies/Swift/Swift%20Logo%20blue.png" alt="Swift logo" />
+                      <img src={optimised("/projects/identity-studies/Swift/Swift Logo blue.png", 640)} alt="Swift logo" />
                       <span>BRAND<br />IN MOTION</span>
                     </div>
                     <div className="swift-brand-poster-stage">
-                      <img className="swift-brand-poster-main" src="/projects/identity-studies/Swift/promotion%20poster%201.jpg" alt="Swift promotional poster" />
-                      <img className="swift-brand-poster-side" src="/projects/identity-studies/Swift/promotion%20poster%202.jpg" alt="Second Swift promotional poster" />
+                      <img className="swift-brand-poster-main" src={optimised("/projects/identity-studies/Swift/promotion poster 1.jpg", 640)} alt="Swift promotional poster" />
+                      <img className="swift-brand-poster-side" src={optimised("/projects/identity-studies/Swift/promotion poster 2.jpg", 640)} alt="Second Swift promotional poster" />
                     </div>
                     <div className="swift-brand-card-bottom"><span>IDENTITY / CAMPAIGN / SIGNAGE</span><b>SWIFT</b></div>
                   </div>
@@ -366,40 +389,41 @@ export default function Home() {
                   <div className="identity-art identity-art--poster-campaigns" aria-label="Selection of event posters and promotional campaign artwork">
                     <div className="poster-campaigns-heading"><span>SELECTED GRAPHIC WORK</span><b>POSTERS<br /><em>& CAMPAIGNS</em></b></div>
                     <div className="poster-campaigns-stage">
-                      <img className="poster-campaigns-main" src="/projects/posters-and-campaigns/Infaith%20flyer%20design%20by%20Thabo%20Raliile.jpg" alt="Infaith event flyer design" />
-                      <img className="poster-campaigns-left" src="/projects/posters-and-campaigns/All%20Black%20Shandis%203.jpg" alt="All Black Shandis event poster" />
-                      <img className="poster-campaigns-right" src="/projects/posters-and-campaigns/youth%20chillas.jpg" alt="Youth Chillas event poster" />
+                      <img className="poster-campaigns-main" src={optimised("/projects/posters-and-campaigns/Infaith flyer design by Thabo Raliile.jpg", 640)} alt="Infaith event flyer design" />
+                      <img className="poster-campaigns-left" src={optimised("/projects/posters-and-campaigns/All Black Shandis 3.jpg", 640)} alt="All Black Shandis event poster" />
+                      <img className="poster-campaigns-right" src={optimised("/projects/posters-and-campaigns/youth chillas.jpg", 640)} alt="Youth Chillas event poster" />
                     </div>
-                    <div className="poster-campaigns-footer"><span>EVENTS / PROMOTION / VISUAL DESIGN</span><b>13 — 13</b></div>
+                    <div className="poster-campaigns-footer"><span>EVENTS / PROMOTION / VISUAL DESIGN</span><b>12 PIECES</b></div>
                   </div>
                 )}
                 {project.id === "cv" && (
                   <div className="identity-art identity-art--cv" aria-label="Preview of Thabo Raliile's curriculum vitae">
-                    <iframe className="cv-card-preview" src="/documents/Thabo%20Raliile%20CV.pdf#page=1&view=FitH&toolbar=0&navpanes=0" title="First page preview of Thabo Raliile's CV" tabIndex={-1} aria-hidden="true" />
+                    <iframe className="cv-card-preview" src="/documents/Thabo%20Raliile%20CV.pdf#page=1&view=FitH&toolbar=0&navpanes=0" title="First page preview of Thabo Raliile CV" tabIndex={-1} aria-hidden="true" />
                     <div className="cv-card-preview-caption"><span>THABO RALIILE · CURRICULUM VITAE</span><b>OPEN CV ↗</b></div>
                   </div>
                 )}
                 {project.id === "identity" && (
                   <div className="identity-art identity-art--leo">
-                    <img src="/projects/identity-studies/Leo/Mug.png" alt="LEO branded mug mockup" />
+                    <img src={optimised("/projects/identity-studies/Leo/Mug.png", 640)} alt="LEO branded mug mockup" />
                     <div><span>BRAND IDENTITY</span><small>TECHNOLOGY & CONNECTIVITY · LESOTHO</small><b>VIEW CASE STUDY ↗</b></div>
                   </div>
                 )}
-                <span className="art-category">{project.category}</span>
               </div>
               <div className="project-meta">
-                <div className="project-title-row"><span className="project-number">{project.index}</span><h3>{project.title}</h3><span className="project-arrow">↗</span></div>
+                <span className="project-category">{project.category}</span>
+                <div className="project-title-row">
+                  <span className="project-number">{projectNumber(project.id)}</span>
+                  <h3>{project.title}</h3>
+                  {caseStudies[project.id] && <span className="project-arrow" aria-hidden="true">↗</span>}
+                  {externalSites[project.id] && <a className="project-arrow" href={externalSites[project.id]} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title}`}>↗</a>}
+                </div>
                 <p>{project.description}</p>
                 {project.role && <p className="project-role">{project.role}</p>}
                 <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 <span className="project-status">{project.status}</span>
 
               </div>
-              {project.id === "cv" && <a className="project-card-hit-area" href="/cv" aria-label="Open Thabo Raliile CV page" />}
-              {project.id === "identity" && <a className="project-card-hit-area" href="/identity-studies/leo" aria-label="Open the LEO complete rebrand case study" />}
-              {project.id === "moscet-campaign" && <a className="project-card-hit-area" href="/identity-studies/moscet" aria-label="Open the Moscet renewable energy campaign case study" />}
-              {project.id === "poster-campaigns" && <a className="project-card-hit-area" href="/posters-and-campaigns" aria-label="Open the posters and promotional campaigns gallery" />}
-              {project.id === "swift-brand" && <a className="project-card-hit-area" href="/identity-studies/swift" aria-label="Open the Swift brand and promotional design case study" />}
+              {caseStudies[project.id] && <a className="project-card-hit-area" href={caseStudies[project.id].href} aria-label={caseStudies[project.id].label} />}
             </article>
           ))}
         </div>
@@ -413,7 +437,7 @@ export default function Home() {
           <div className="manifesto-detail">
             <p>Good communication starts with understanding the message, the audience and the purpose. I approach each project by looking for the clearest and most engaging way to bring those pieces together.</p>
             <p>That might mean capturing a real moment, shaping a story through film, building a visual identity or creating a digital experience. The aim is always to make the message meaningful and easy to connect with.</p>
-            <a className="text-link" href="#capabilities">Explore my creative approach <span>↘</span></a>
+            <a className="text-link" href="/approach">Explore my creative approach <span>↘</span></a>
           </div>
         </div>
         <div className="manifesto-ghost">THABO</div>

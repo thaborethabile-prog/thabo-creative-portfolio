@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { optimised } from "@/lib/image";
 
 const images = [
   ["New geyzer flyer.jpg", "Solar geyser promotion"],
@@ -12,8 +13,6 @@ const images = [
   ["World conservation day.jpg", "World Conservation Day social post"],
   ["future of solar power.jpg", "The future of solar power"],
 ];
-
-const imagePath = (file: string) => `/projects/identity-studies/Moscet/${encodeURIComponent(file)}`;
 
 export default function MoscetCaseStudy() {
   return (
@@ -41,7 +40,7 @@ export default function MoscetCaseStudy() {
           {images.map(([file, label]) => (
             <figure className="leo-gallery-card" key={file}>
               <div className="leo-gallery-image moscet-gallery-image">
-                <img src={imagePath(file)} alt={`Moscet social media advert: ${label}`} loading="lazy" />
+                <img src={optimised(`/projects/identity-studies/Moscet/${file}`)} alt={`Moscet social media advert: ${label}`} loading="lazy" />
               </div>
               <figcaption>{label}</figcaption>
             </figure>
