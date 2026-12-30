@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
 
 const capabilities = [
   { number:"01", title:"Video production & storytelling", intro:"Moving images shaped around a message, an audience and a sense of place.", skills:["Filming & footage capture","Video editing","Documentary & promotional films","Voiceover, sound design & soundtrack"], proof:"Sinohydro · Maluti Wool & Mohair · S.U.N J.V.", href:"/#work", className:"capability-film" },
@@ -11,12 +12,7 @@ const capabilities = [
 
 export default function CapabilitiesPage() {
   return <main className="inner-page capabilities-page">
-    <header className="site-header">
-      <Link className="wordmark brand-logo" href="/" aria-label="Thabo Raliile home"><img src="/images/Designs-by-T-H-A-B-O-gif.gif" alt="Designs by T-H-A-B-O" /></Link>
-      <nav className="main-nav" aria-label="Main navigation">
-        <Link href="/#work">Work</Link><Link href="/approach">Approach</Link><Link href="/capabilities" aria-current="page">Capabilities</Link><Link className="nav-contact" href="/#contact">Get in touch <span>↗</span></Link>
-      </nav>
-    </header>
+    <SiteHeader current="/capabilities" />
     <section className="inner-hero capabilities-hero">
       <p className="eyebrow"><span className="status-dot" /> CREATIVE DISCIPLINES & PRACTICAL SKILLS</p>
       <p className="inner-kicker">WHAT I BRING TO THE TABLE / 02</p>
