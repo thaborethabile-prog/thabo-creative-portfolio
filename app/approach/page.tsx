@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
 
 const principles = [
   { number: "01", title: "Understand before creating", body: "Every piece of work starts with context: the people it needs to reach, the message it needs to carry and the problem it needs to solve." },
@@ -17,12 +18,7 @@ const stages = [
 
 export default function ApproachPage() {
   return <main className="inner-page approach-page">
-    <header className="site-header">
-      <Link className="wordmark brand-logo" href="/" aria-label="Thabo Raliile home"><img src="/images/Designs-by-T-H-A-B-O-gif.gif" alt="Designs by T-H-A-B-O" /></Link>
-      <nav className="main-nav" aria-label="Main navigation">
-        <Link href="/#work">Work</Link><Link href="/approach" aria-current="page">Approach</Link><Link href="/capabilities">Capabilities</Link><Link className="nav-contact" href="/#contact">Get in touch <span>↗</span></Link>
-      </nav>
-    </header>
+    <SiteHeader current="/approach" />
     <section className="inner-hero">
       <p className="eyebrow"><span className="status-dot" /> THE THINKING BEHIND THE WORK</p>
       <p className="inner-kicker">MY APPROACH / 01</p>
