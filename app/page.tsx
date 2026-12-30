@@ -352,7 +352,7 @@ export default function Home() {
                 )}
                 {(["polihali", "sunjv-polihali", "maluti", "moscet", "fashion-ad", "food-ad"].includes(project.id)) && project.videoUrl && (
                   <div className="film-video-wrap">
-                    <video controls playsInline preload="none" aria-label={project.title}>
+                    <video controls playsInline preload="metadata" aria-label={project.title}>
                       <source src={project.videoUrl} type="video/mp4" />
                       Your browser does not support HTML video.
                     </video>
