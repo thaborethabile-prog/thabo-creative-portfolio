@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { optimised } from "@/lib/image";
 
 const images = [
   ["Baseball_Cap.png", "Baseball cap"],
@@ -38,7 +39,7 @@ export default function LeoCaseStudy() {
           {images.map(([file, label]) => (
             <figure className="leo-gallery-card" key={file}>
               <div className="leo-gallery-image">
-                <img src={`/projects/identity-studies/Leo/${encodeURIComponent(file)}`} alt={`LEO branded ${label.toLowerCase()} design`} loading="lazy" />
+                <img src={optimised(`/projects/identity-studies/Leo/${file}`, 1080)} alt={`LEO branded ${label.toLowerCase()} design`} loading="lazy" />
               </div>
               <figcaption>{label}</figcaption>
             </figure>
