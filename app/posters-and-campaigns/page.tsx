@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { optimised } from "@/lib/image";
 
 const images = [
   ["All Black Shandis 3.jpg", "All Black Shandis"],
@@ -45,7 +46,7 @@ export default function PostersAndCampaignsPage() {
             return (
               <figure className="leo-gallery-card posters-gallery-card" key={file}>
                 <div className="leo-gallery-image posters-gallery-image">
-                  <img src={imagePath(file)} alt={`${label} — poster and promotional design by Thabo Raliile`} loading="lazy" />
+                  <img src={animated ? imagePath(file) : optimised(`/projects/posters-and-campaigns/${file}`)} alt={`${label} — poster and promotional design by Thabo Raliile`} loading="lazy" />
                 </div>
                 <figcaption>{label}{animated ? " · Animated" : ""}</figcaption>
               </figure>
