@@ -1,9 +1,15 @@
 "use client";
 
-import { createElement } from "react";
+import { createElement, useEffect, useState } from "react";
 import Script from "next/script";
 
 export default function InteractiveModel() {
+  const [autoRotate, setAutoRotate] = useState(false);
+
+  useEffect(() => {
+    setAutoRotate(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
   return (
     <>
       <Script
@@ -15,7 +21,7 @@ export default function InteractiveModel() {
         src: "/models/thiza.gltf",
         alt: "Interactive 3D self-portrait of Thabo Raliile",
         "camera-controls": true,
-        "auto-rotate": true,
+        "auto-rotate": autoRotate ? true : undefined,
         "rotation-per-second": "12deg",
         "interaction-prompt": "auto",
         "shadow-intensity": "0.8",
