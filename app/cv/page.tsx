@@ -1,21 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
 
 const cvUrl = "/documents/Thabo%20Raliile%20CV.pdf";
 
 export default function CVPage() {
   return (
     <main className="inner-page cv-page">
-      <header className="site-header">
-        <Link className="wordmark brand-logo" href="/" aria-label="Thabo Raliile home">
-          <span>THABO<span className="wordmark-dot">.</span></span>
-        </Link>
-        <nav className="main-nav" aria-label="CV navigation">
-          <Link href="/">Portfolio</Link>
-          <a href={cvUrl} download="Thabo-Raliile-CV.pdf" className="nav-contact">Download CV <span>↓</span></a>
-        </nav>
-      </header>
+      <SiteHeader action={<a href={cvUrl} download="Thabo-Raliile-CV.pdf" className="nav-contact">Download CV <span>↓</span></a>} />
       <section className="cv-page-heading">
         <p className="eyebrow">PROFESSIONAL PROFILE · PDF DOCUMENT</p>
         <h1>Curriculum <em>Vitae.</em></h1>
