@@ -1,0 +1,125 @@
+/* Homepage editorial refresh — layered after the existing site system. */
+:root{
+  --acid:#d8ef83;
+  --ink:#f4f1e9;
+  --bg:#0b0e0e;
+  --panel:#121817;
+}
+body{background:#0b0e0e}
+.site-header{
+  position:absolute;top:0;left:0;right:0;height:88px;
+  padding-inline:7vw;background:linear-gradient(180deg,rgba(5,9,10,.78),transparent);
+  border-bottom:1px solid rgba(244,241,233,.10);backdrop-filter:blur(10px);
+}
+.brand-logo img{display:block;width:132px;height:52px;object-fit:contain;object-position:left center}
+.main-nav{gap:clamp(20px,3vw,42px);font-size:11px;letter-spacing:.04em}
+.nav-contact{border-color:rgba(244,241,233,.28);padding:12px 17px}
+.hero{
+  height:min(920px,calc(100svh - 0px));min-height:720px;max-height:none;
+  padding:145px 7vw 66px;
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(33,132,132,.20),transparent 32%),
+    radial-gradient(ellipse at 70% 62%,rgba(211,146,86,.15),transparent 30%),
+    linear-gradient(112deg,#090d0e 0%,#101918 56%,#0b1112 100%);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(90deg,rgba(4,8,9,.35),transparent 62%,rgba(3,7,8,.18));
+}
+.hero-grain{right:-5vw;top:8%;width:60vw;height:60vw;opacity:.62;filter:blur(24px)}
+.hero-copy{z-index:3;max-width:680px;justify-content:center;padding-top:30px}
+.hero-copy>.eyebrow{font-size:9px;letter-spacing:.18em;color:#c2c5bb}
+.hero h1{
+  font-size:clamp(82px,10.2vw,148px);line-height:.82;letter-spacing:-.095em;
+  max-width:680px;margin:42px 0 38px;text-wrap:balance;
+}
+.hero h1 em{color:#d8ef83}
+.hero-bottom{max-width:600px;align-items:flex-end}
+.hero-intro{max-width:410px;font-size:14px;line-height:1.85;color:#c1c4bd}
+.hero-actions{margin-top:27px}
+.button{padding:14px 18px;font-size:10px;letter-spacing:.045em}
+.button-primary{background:#d8ef83;border-color:#d8ef83;color:#10140d}
+.button-primary:hover{background:#e8f8b1;border-color:#e8f8b1}
+.button-quiet{border-color:rgba(244,241,233,.32)}
+.hero-social-links{display:flex;gap:15px;margin-top:30px}
+.hero-social-link{width:26px;height:26px;display:grid;place-items:center;color:#aeb6ad;transition:color .2s,transform .2s}
+.hero-social-link svg{width:17px;height:17px}
+.hero-social-link:hover{color:var(--acid);transform:translateY(-3px)}
+.hero-visual{
+  right:1vw;top:8%;width:min(53vw,760px);height:86%;
+  filter:drop-shadow(0 28px 58px rgba(0,0,0,.48));
+}
+.hero-visual model-viewer{filter:contrast(1.06) saturate(1.08)}
+.hero-side-note,.hero-index{color:rgba(225,229,215,.52)}
+.hero-index{right:7vw;bottom:36px}
+.ticker{background:#111817;border-color:rgba(244,241,233,.11);padding:17px 0}
+.ticker-group{font-size:10px;letter-spacing:.22em;color:#d2d4cb}
+.ticker-group b{color:var(--acid)}
+.section{padding:132px 7vw}
+.work-section{background:#0b0e0e}
+.section-heading{margin-bottom:54px}
+.section-heading h2{font-size:clamp(58px,7.4vw,100px);letter-spacing:-.085em}
+.section-aside{max-width:300px;font-size:12px;line-height:1.85}
+.filter-row{gap:9px;margin-bottom:32px}
+.filter-chip{padding:11px 17px;border-color:rgba(244,241,233,.18);font-size:10px;letter-spacing:.04em}
+.filter-chip--active,.filter-chip:hover{background:var(--acid);border-color:var(--acid);color:#10140d}
+.project-grid{gap:66px 24px}
+.project-art{height:clamp(300px,31vw,440px);border:1px solid rgba(244,241,233,.09)}
+.project-card:nth-child(3n) .project-art{height:clamp(340px,38vw,500px)}
+.project-meta{padding:20px 4px 0}
+.project-category{font-size:8px;letter-spacing:.16em;color:#a8aa9f}
+.project-title-row{gap:13px}
+.project-title-row h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.055em}
+.project-number{font-size:8px}
+.project-meta>p{font-size:12px;line-height:1.8;max-width:540px;color:#a6aaa2}
+.project-role{color:#d0d2c9!important}
+.project-tags span{border-color:rgba(244,241,233,.13);font-size:8px;color:#b8bbb2}
+.project-status{font-size:8px;color:#8c938b}
+.project-art:after{background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 42%,rgba(0,0,0,.24))}
+.manifesto{background:linear-gradient(120deg,#151c1a,#101615);padding:110px 7vw}
+.manifesto h2{font-size:clamp(56px,7.2vw,96px)}
+.manifesto-detail p{font-size:12px;line-height:1.95;color:#b9beb5}
+.capabilities-section{background:#0b0e0e}
+.discipline-list{border-top:1px solid rgba(244,241,233,.13)}
+.discipline-row{border-bottom:1px solid rgba(244,241,233,.13);min-height:94px}
+.discipline-row:hover{background:rgba(255,255,255,.018);padding-inline:14px}
+.discipline-row h3{font-size:20px}
+.discipline-row p{font-size:11px}
+.contact-section{background:#d8ef83;padding:110px 7vw 65px}
+.contact-section h2{font-size:clamp(70px,10vw,140px)}
+.contact-email{font-size:clamp(17px,2vw,24px)}
+.site-footer{background:#090d0e;padding:28px 7vw}
+@media(max-width:800px){
+ .site-header{height:72px;padding-inline:6vw;background:rgba(7,11,11,.88);backdrop-filter:blur(14px)}
+ .brand-logo img{width:112px;height:46px}
+ .hero{height:auto;min-height:0;padding:clamp(300px,82vw,390px) 7vw 42px}
+ .hero-visual{top:0;right:-12vw;width:110vw;height:clamp(300px,78vw,390px);opacity:1}
+ .hero-copy{padding:0;max-width:100%;height:auto}
+ .hero h1{font-size:clamp(68px,14vw,108px);margin:23px 0 24px;line-height:.86}
+ .hero-copy>.eyebrow{font-size:8px;letter-spacing:.12em}
+ .hero-intro{font-size:13px;max-width:480px}
+ .hero-bottom{max-width:100%}
+ .hero-social-links{margin-top:24px}
+ .hero-side-note,.hero-index{display:none}
+ .section{padding:88px 7vw}
+ .section-heading h2{font-size:clamp(52px,11vw,76px)}
+ .project-grid{gap:44px}
+ .project-art,.project-card:nth-child(3n) .project-art{height:clamp(270px,72vw,410px)}
+ .manifesto{padding:82px 7vw}
+ .contact-section{padding:82px 7vw 48px}
+}
+@media(max-width:480px){
+ .hero{padding-top:clamp(285px,82vw,340px);padding-bottom:34px}
+ .hero-visual{width:112vw;right:-15vw;height:clamp(275px,78vw,330px)}
+ .hero h1{font-size:clamp(64px,14vw,78px)}
+ .hero-intro{font-size:12px;line-height:1.75}
+ .hero-actions{gap:8px}
+ .button{padding:12px 13px}
+ .project-art,.project-card:nth-child(3n) .project-art{height:300px}
+ .project-title-row h3{font-size:20px}
+ .contact-topline{gap:16px;line-height:1.7}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-visual:before,.ticker-track{animation:none!important}
+ .hero-social-link{transition:none}
+}
