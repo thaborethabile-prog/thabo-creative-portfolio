@@ -1,4 +1,4 @@
-"""Build a non-destructive Blender studio project and web-ready GLB portrait.\n\nProduction export profile: THIZA_WEB_GLB_V1.
+"""Build a non-destructive Blender studio project and web-ready GLB portrait.\n\nProduction export profile: THIZA_WEB_GLB_V2.
 
 Usage:
   python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
@@ -47,7 +47,9 @@ for obj in meshes:
             continue
 
         principled.inputs["Metallic"].default_value = 0.0
-        principled.inputs["Roughness"].default_value = 0.58
+        # A matte, more natural finish: broaden highlights and remove the
+        # clear-coat layer that made the combined character look plastic.
+        principled.inputs["Roughness"].default_value = 0.78
         if "IOR" in principled.inputs:
             principled.inputs["IOR"].default_value = 1.4
         if "Subsurface Weight" in principled.inputs:
@@ -55,21 +57,10 @@ for obj in meshes:
         elif "Subsurface" in principled.inputs:
             principled.inputs["Subsurface"].default_value = 0.018
 
-        if "IOR" in principled.inputs:
-            principled.inputs["IOR"].default_value = 1.46
-        if "Subsurface Weight" in principled.inputs:
-            principled.inputs["Subsurface Weight"].default_value = 0.045
-        elif "Subsurface" in principled.inputs:
-            principled.inputs["Subsurface"].default_value = 0.045
-        # Use glTF-compatible Principled settings for the website export.
         if "Coat Weight" in principled.inputs:
-            principled.inputs["Coat Weight"].default_value = 0.12
+            principled.inputs["Coat Weight"].default_value = 0.0
         elif "Clearcoat" in principled.inputs:
-            principled.inputs["Clearcoat"].default_value = 0.12
-        if "Coat Roughness" in principled.inputs:
-            principled.inputs["Coat Roughness"].default_value = 0.32
-        elif "Clearcoat Roughness" in principled.inputs:
-            principled.inputs["Clearcoat Roughness"].default_value = 0.32
+            principled.inputs["Clearcoat"].default_value = 0.0
 
 
 # Compute model bounds for camera and studio lights.
