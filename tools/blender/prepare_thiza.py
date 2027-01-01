@@ -1,4 +1,4 @@
-"""Build a non-destructive Blender studio project for the Thiza GLTF portrait.
+"""Build a non-destructive Blender studio project and web-ready GLB portrait.
 
 Usage:
   python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
@@ -6,9 +6,8 @@ Usage:
 The imported mesh and original colour texture are preserved. The current source
 has one mesh primitive, one material and one embedded 2048px colour texture.
 Consequently, subtle surface refinements affect the whole character; they do
-not pretend to isolate skin, eyes, hair or clothing. The script saves a .blend
-and never overwrites the website's source GLTF. render_preview.py renders the
-PNG preview from that .blend.
+not pretend to isolate skin, eyes, hair or clothing. The source GLTF is never
+overwritten. A separate optimized GLB is exported for the website.
 """
 import bpy
 import sys
@@ -51,15 +50,11 @@ for obj in meshes:
         principled.inputs["Roughness"].default_value = 0.76
         if "IOR" in principled.inputs:
             principled.inputs["IOR"].default_value = 1.4
-        # A very small subsurface contribution softens the unified surface.
-        # It is intentionally conservative because fabric shares this material.
         if "Subsurface Weight" in principled.inputs:
             principled.inputs["Subsurface Weight"].default_value = 0.018
         elif "Subsurface" in principled.inputs:
             principled.inputs["Subsurface"].default_value = 0.018
 
-        # Add restrained micro-surface relief for close-up studio renders.
-        # Keep the colour texture and UV mapping untouched.
         noise = nodes.new("ShaderNodeTexNoise")
         noise.name = "Thiza subtle micro texture"
         noise.label = "Subtle micro-surface"
@@ -74,7 +69,6 @@ for obj in meshes:
         links.new(noise.outputs["Fac"], bump.inputs["Height"])
         links.new(bump.outputs["Normal"], principled.inputs["Normal"])
 
-        # Keep roughness variation subtle and avoid a uniformly plastic finish.
         rough = nodes.new("ShaderNodeMapRange")
         rough.name = "Thiza roughness variation"
         rough.inputs["From Min"].default_value = 0.0
@@ -107,8 +101,6 @@ def area_light(name, location, energy, size, color):
     aim(obj, centre)
 
 # Portrait camera and cinematic three-point lighting.
-# This asset's face points along Blender's +Y axis (glTF -Z), so the camera and
-# lights sit on that side of the model.
 bpy.ops.object.camera_add(location=(centre.x - width * 0.10, centre.y + height * 2.8, centre.z + height * 0.06))
 camera = bpy.context.object
 camera.name = "THIZA_Portrait_Camera"
@@ -130,17 +122,33 @@ scene.render.resolution_x = 1200
 scene.render.resolution_y = 1200
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
-scene.render.filepath = "//thiza-studio-preview.png"  # beside the .blend
+scene.render.filepath = "//thiza-studio-preview.png"
 scene.view_settings.view_transform = "AgX"
-# An empty file has no world, and a world's colour is set on its Background node.
 scene.world = bpy.data.worlds.new("THIZA_Studio_World")
 scene.world.use_nodes = True
-background = scene.world.node_tree.nodes["Background"]
-background.inputs["Color"].default_value = (0.025, 0.03, 0.04, 1.0)
+scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.025, 0.03, 0.04, 1.0)
 scene.render.film_transparent = False
 
 blend_path = source.with_name("thiza-blender-studio.blend")
 bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
 print(f"Blender project saved: {blend_path}")
-print(f"Mesh objects imported: {len(meshes)}")
-print("The original GLTF was not modified. Feature-specific edits require separating the combined mesh.")
+
+# Export a separate web asset. Blender's glTF exporter preserves the source
+# colour texture and exports supported Principled material values. Procedural
+# noise/bump nodes are retained in the .blend studio file but are not exported
+# as glTF textures; this avoids pretending those effects are present in GLB.
+glb_path = source.with_name("thiza-enhanced.glb")
+bpy.ops.export_scene.gltf(
+    filepath=str(glb_path),
+    export_format="GLB",
+    export_apply=True,
+    export_materials="EXPORT",
+    export_image_format="AUTO",
+    export_cameras=False,
+    export_lights=False,
+)
+if not glb_path.exists() or glb_path.stat().st_size == 0:
+    raise RuntimeError("Enhanced GLB export failed.")
+print(f"Website GLB exported: {glb_path} ({glb_path.stat().st_size} bytes)")
+print(f"Mesh objects exported: {len(meshes)}")
+print("The original GLTF was not modified.")

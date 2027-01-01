@@ -18,7 +18,7 @@ on:
       - ".github/workflows/thiza-blender-render.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: thiza-blender-${{ github.ref }}
@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   render:
-    name: Prepare and render Thiza
+    name: Prepare, export and render Thiza
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -54,10 +54,22 @@ jobs:
       - name: Check Blender environment
         run: python tools/blender/check_env.py
 
-      - name: Build the Blender studio scene
+      - name: Build studio scene and export website GLB
         run: |
           python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
           test -s public/models/thiza-blender-studio.blend
+          test -s public/models/thiza-enhanced.glb
+
+      - name: Commit generated website model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/models/thiza-enhanced.glb
+          if ! git diff --cached --quiet; then
+            git commit -m "Add generated enhanced Thiza GLB"
+            TARGET_BRANCH="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+            git push origin "HEAD:${TARGET_BRANCH}"
+          fi
 
       - name: Render preview
         run: |
@@ -68,12 +80,13 @@ jobs:
       - name: Confirm the source model is unchanged
         run: git diff --exit-code -- public/models/thiza.gltf
 
-      - name: Upload Blender project and preview
+      - name: Upload Blender project, website model and preview
         uses: actions/upload-artifact@v4
         with:
-          name: thiza-blender-studio-${{ github.run_number }}
+          name: thiza-enhanced-model-${{ github.run_number }}
           path: |
             public/models/thiza-blender-studio.blend
+            public/models/thiza-enhanced.glb
             public/models/thiza-studio-preview.png
           if-no-files-found: error
           retention-days: 14
