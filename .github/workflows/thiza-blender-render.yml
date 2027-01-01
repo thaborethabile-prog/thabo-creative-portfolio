@@ -62,6 +62,9 @@ jobs:
           test -s public/models/thiza-blender-studio.blend
           test -s public/models/thiza-enhanced.glb
 
+      - name: Generate UV-masked skin microdetail maps
+        run: python tools/blender/enhance_skin_maps.py
+
       - name: Commit generated website model
         if: github.event_name != 'pull_request'
         run: |
