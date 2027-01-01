@@ -58,6 +58,7 @@ export default function InteractiveModel() {
         src: "/models/thiza.gltf",
         alt: "Interactive 3D self-portrait of Thabo Raliile",
         "camera-controls": true,
+        "camera-orbit": "180deg 75deg auto",
         "auto-rotate": autoRotate ? true : undefined,
         "rotation-per-second": "12deg",
         "interaction-prompt": "auto",
