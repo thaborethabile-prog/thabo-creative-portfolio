@@ -1,4 +1,4 @@
-"""Build a non-destructive Blender studio project and web-ready GLB portrait.
+"""Build a non-destructive Blender studio project and web-ready GLB portrait.\n\nProduction export profile: THIZA_WEB_GLB_V1.
 
 Usage:
   python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
