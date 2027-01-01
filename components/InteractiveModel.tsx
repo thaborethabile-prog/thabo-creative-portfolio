@@ -25,7 +25,7 @@ export default function InteractiveModel() {
         "rotation-per-second": "12deg",
         "interaction-prompt": "auto",
         "shadow-intensity": "0.8",
-        exposure: "1",
+        exposure: "1.12",
         loading: "eager",
       })}
     </>

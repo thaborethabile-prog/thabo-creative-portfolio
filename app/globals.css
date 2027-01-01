@@ -967,3 +967,83 @@ a.project-arrow:hover{color:var(--acid)}
   .identity-art--moscet .moscet-editorial-copy .moscet-editorial-kicker,.identity-art--moscet .moscet-editorial-copy small{font-size:7px;letter-spacing:.08em}
   .identity-art--leo span,.identity-art--leo small,.identity-art--leo b{font-size:8px}
 }
+
+
+/* Cinematic portrait treatment: warm key ambience, teal separation and film finish. */
+.hero{
+  background:
+    radial-gradient(ellipse at 76% 43%,rgba(19,133,132,.19),transparent 31%),
+    radial-gradient(ellipse at 70% 58%,rgba(213,139,65,.17),transparent 27%),
+    radial-gradient(ellipse at 82% 83%,rgba(26,61,60,.24),transparent 38%),
+    #090d0e;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 72% 43%,rgba(226,157,83,.20),transparent 22%),
+    radial-gradient(ellipse at 92% 47%,rgba(29,180,177,.17),transparent 29%),
+    radial-gradient(ellipse at 72% 82%,rgba(8,12,14,.78),transparent 48%),
+    linear-gradient(90deg,rgba(5,8,10,.25),transparent 55%,rgba(3,9,12,.24));
+}
+.hero-visual{
+  isolation:isolate;
+  filter:saturate(1.12) contrast(1.07);
+}
+.hero-visual:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:78%;
+  height:78%;
+  right:4%;
+  top:10%;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 38% 36%,rgba(255,190,112,.26),transparent 35%),
+    radial-gradient(ellipse at 74% 55%,rgba(31,190,184,.23),transparent 53%);
+  filter:blur(42px);
+  animation:portrait-glow 9s ease-in-out infinite alternate;
+}
+.hero-visual:after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:8% 3% 4% 10%;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 23% 28%,rgba(255,222,171,.48) 0 1px,transparent 2px),
+    radial-gradient(circle at 77% 22%,rgba(112,229,218,.42) 0 1px,transparent 2px),
+    radial-gradient(circle at 69% 69%,rgba(255,199,135,.34) 0 1px,transparent 2px),
+    radial-gradient(circle at 34% 78%,rgba(110,220,214,.32) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(3,7,9,.24) 100%);
+  background-size:100% 100%;
+  opacity:.72;
+  mix-blend-mode:screen;
+}
+.hero-grain{
+  opacity:.2;
+  background:
+    radial-gradient(circle at 35% 30%,rgba(255,207,145,.18),rgba(39,107,104,.10) 35%,transparent 70%);
+  filter:blur(18px);
+}
+.hero-copy{z-index:3}
+.hero:after{
+  opacity:.16;
+  mix-blend-mode:soft-light;
+}
+@keyframes portrait-glow{
+  from{transform:scale(.96) translate3d(-1%,1%,0);opacity:.72}
+  to{transform:scale(1.06) translate3d(1%,-1%,0);opacity:1}
+}
+@media(max-width:800px){
+  .hero-visual{filter:saturate(1.08) contrast(1.05)}
+  .hero-visual:before{width:95%;height:95%;right:0;top:0;filter:blur(32px)}
+  .hero-visual:after{inset:4% 0 0 4%;opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual:before{animation:none}
+}
