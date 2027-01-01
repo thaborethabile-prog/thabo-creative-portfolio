@@ -35,19 +35,19 @@ jobs:
       - name: Build the Blender studio scene
         run: |
           blender --background --python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
-          test -s thiza-blender-studio.blend
+          test -s public/models/thiza-blender-studio.blend
 
       - name: Render preview
         run: |
-          blender --background thiza-blender-studio.blend --render-frame 1
-          test -s thiza-studio-preview.png
+          blender --background public/models/thiza-blender-studio.blend --render-frame 1
+          test -s public/models/thiza-studio-preview.png
 
       - name: Upload Blender project and preview
         uses: actions/upload-artifact@v4
         with:
           name: thiza-blender-studio-${{ github.run_number }}
           path: |
-            thiza-blender-studio.blend
-            thiza-studio-preview.png
+            public/models/thiza-blender-studio.blend
+            public/models/thiza-studio-preview.png
           if-no-files-found: error
           retention-days: 14
