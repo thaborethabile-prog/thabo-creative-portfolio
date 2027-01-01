@@ -1047,3 +1047,31 @@ a.project-arrow:hover{color:var(--acid)}
 @media(prefers-reduced-motion:reduce){
   .hero-visual:before{animation:none}
 }
+
+
+/* Cinematic real-time portrait treatment */
+.hero-visual{
+  isolation:isolate;
+  filter:drop-shadow(0 28px 48px rgba(0,0,0,.42));
+}
+.hero-visual::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:7% 3% 2%;
+  pointer-events:none;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 58% 34%,rgba(255,190,119,.25),transparent 38%),
+    radial-gradient(ellipse at 28% 55%,rgba(63,174,183,.23),transparent 43%),
+    radial-gradient(ellipse at 50% 78%,rgba(177,145,92,.13),transparent 55%);
+  filter:blur(34px);
+  transform:scale(1.08);
+}
+.hero-visual model-viewer{
+  filter:contrast(1.055) saturate(1.09) brightness(1.035);
+  --poster-color:transparent;
+}
+@media(max-width:800px){
+  .hero-visual::before{inset:4% -3% 0;filter:blur(26px)}
+}

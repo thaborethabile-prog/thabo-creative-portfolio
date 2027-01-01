@@ -47,7 +47,7 @@ for obj in meshes:
             continue
 
         principled.inputs["Metallic"].default_value = 0.0
-        principled.inputs["Roughness"].default_value = 0.76
+        principled.inputs["Roughness"].default_value = 0.58
         if "IOR" in principled.inputs:
             principled.inputs["IOR"].default_value = 1.4
         if "Subsurface Weight" in principled.inputs:
@@ -55,28 +55,22 @@ for obj in meshes:
         elif "Subsurface" in principled.inputs:
             principled.inputs["Subsurface"].default_value = 0.018
 
-        noise = nodes.new("ShaderNodeTexNoise")
-        noise.name = "Thiza subtle micro texture"
-        noise.label = "Subtle micro-surface"
-        noise.inputs["Scale"].default_value = 185.0
-        noise.inputs["Detail"].default_value = 2.0
-        noise.inputs["Roughness"].default_value = 0.68
+        if "IOR" in principled.inputs:
+            principled.inputs["IOR"].default_value = 1.46
+        if "Subsurface Weight" in principled.inputs:
+            principled.inputs["Subsurface Weight"].default_value = 0.045
+        elif "Subsurface" in principled.inputs:
+            principled.inputs["Subsurface"].default_value = 0.045
+        # Use glTF-compatible Principled settings for the website export.
+        if "Coat Weight" in principled.inputs:
+            principled.inputs["Coat Weight"].default_value = 0.12
+        elif "Clearcoat" in principled.inputs:
+            principled.inputs["Clearcoat"].default_value = 0.12
+        if "Coat Roughness" in principled.inputs:
+            principled.inputs["Coat Roughness"].default_value = 0.32
+        elif "Clearcoat Roughness" in principled.inputs:
+            principled.inputs["Clearcoat Roughness"].default_value = 0.32
 
-        bump = nodes.new("ShaderNodeBump")
-        bump.name = "Thiza micro relief"
-        bump.inputs["Strength"].default_value = 0.035
-        bump.inputs["Distance"].default_value = 0.004
-        links.new(noise.outputs["Fac"], bump.inputs["Height"])
-        links.new(bump.outputs["Normal"], principled.inputs["Normal"])
-
-        rough = nodes.new("ShaderNodeMapRange")
-        rough.name = "Thiza roughness variation"
-        rough.inputs["From Min"].default_value = 0.0
-        rough.inputs["From Max"].default_value = 1.0
-        rough.inputs["To Min"].default_value = 0.70
-        rough.inputs["To Max"].default_value = 0.83
-        links.new(noise.outputs["Fac"], rough.inputs["Value"])
-        links.new(rough.outputs["Result"], principled.inputs["Roughness"])
 
 # Compute model bounds for camera and studio lights.
 corners = [obj.matrix_world @ Vector(corner) for obj in meshes for corner in obj.bound_box]
