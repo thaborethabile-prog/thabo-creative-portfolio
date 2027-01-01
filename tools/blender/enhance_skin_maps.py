@@ -17,7 +17,11 @@ for mat in bpy.data.materials:
     if not mat or not mat.use_nodes: continue
     nodes,links=mat.node_tree.nodes,mat.node_tree.links
     bsdf=next((n for n in nodes if n.type=="BSDF_PRINCIPLED"),None)
-    base=next((n for n in nodes if n.type=="TEX_IMAGE" and n.image and n.image.channels>=3),None)
+    base_socket=bsdf.inputs.get("Base Color")
+    linked=[link.from_node for link in links if link.to_socket==base_socket and link.from_node.type=="TEX_IMAGE"]
+    base=next((n for n in linked if n.image and n.image.channels>=3),None)
+    if base is None:
+        base=next((n for n in nodes if n.type=="TEX_IMAGE" and n.image and n.image.channels>=3),None)
     if bsdf is None or base is None: continue
     src=base.image; w,h=src.size[:]
     px=np.asarray(src.pixels[:],dtype=np.float32).reshape((h,w,4))
@@ -42,8 +46,8 @@ for mat in bpy.data.materials:
     nx,ny,nz=-dx,-dy,np.ones_like(dx)
     norm=np.sqrt(nx*nx+ny*ny+nz*nz)
     normal=np.stack((.5+.5*nx/norm,.5+.5*ny/norm,.5+.5*nz/norm,np.ones_like(nx)),axis=-1).astype(np.float32)
-    rough_skin=np.clip(.73+blur(noise)*.025,.68,.80)
-    rough=.78*(1-mask)+rough_skin*mask
+    rough_skin=np.clip(.80+blur(noise)*.018,.76,.84)
+    rough=.82*(1-mask)+rough_skin*mask
     rough_rgba=np.stack((rough,rough,rough,np.ones_like(rough)),axis=-1).astype(np.float32)
     for name in ("THIZA_Skin_Normal_Texture","THIZA_Skin_Roughness_Texture","THIZA_Skin_Normal_Map"):
         old=nodes.get(name)

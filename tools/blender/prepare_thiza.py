@@ -49,16 +49,20 @@ for obj in meshes:
         principled.inputs["Metallic"].default_value = 0.0
         # A matte, more natural finish: broaden highlights and remove the
         # clear-coat layer that made the combined character look plastic.
-        principled.inputs["Roughness"].default_value = 0.78
+        principled.inputs["Roughness"].default_value = 0.82
         if "IOR" in principled.inputs:
-            principled.inputs["IOR"].default_value = 1.4
+            principled.inputs["IOR"].default_value = 1.38
         if "Subsurface Weight" in principled.inputs:
-            principled.inputs["Subsurface Weight"].default_value = 0.018
+            principled.inputs["Subsurface Weight"].default_value = 0.008
         elif "Subsurface" in principled.inputs:
-            principled.inputs["Subsurface"].default_value = 0.018
+            principled.inputs["Subsurface"].default_value = 0.008
 
         if "Coat Weight" in principled.inputs:
             principled.inputs["Coat Weight"].default_value = 0.0
+        if "Specular IOR Level" in principled.inputs:
+            principled.inputs["Specular IOR Level"].default_value = 0.28
+        elif "Specular" in principled.inputs:
+            principled.inputs["Specular"].default_value = 0.28
         elif "Clearcoat" in principled.inputs:
             principled.inputs["Clearcoat"].default_value = 0.0
 
@@ -93,9 +97,9 @@ aim(camera, centre)
 camera.data.lens = 58
 bpy.context.scene.camera = camera
 
-area_light("THIZA_Warm_Key", (centre.x + width * 1.5, centre.y + height * 1.0, centre.z + height * 0.8), 170, height * 0.85, (1.0, 0.72, 0.48))
-area_light("THIZA_Teal_Rim", (centre.x - width * 1.4, centre.y - height * 0.35, centre.z + height * 0.55), 210, height * 0.75, (0.35, 0.72, 0.78))
-area_light("THIZA_Soft_Fill", (centre.x - width * 0.2, centre.y + height * 1.8, centre.z + height * 0.05), 48, height * 1.4, (0.72, 0.82, 1.0))
+area_light("THIZA_Warm_Key", (centre.x + width * 1.5, centre.y + height * 1.0, centre.z + height * 0.8), 125, height * 0.85, (1.0, 0.72, 0.48))
+area_light("THIZA_Teal_Rim", (centre.x - width * 1.4, centre.y - height * 0.35, centre.z + height * 0.55), 145, height * 0.75, (0.35, 0.72, 0.78))
+area_light("THIZA_Soft_Fill", (centre.x - width * 0.2, centre.y + height * 1.8, centre.z + height * 0.05), 58, height * 1.4, (0.72, 0.82, 1.0))
 
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"

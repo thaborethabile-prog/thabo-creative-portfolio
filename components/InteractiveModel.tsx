@@ -28,7 +28,7 @@ export default function InteractiveModel() {
         "tone-mapping": "aces",
         "shadow-intensity": "1.15",
         "shadow-softness": "0.9",
-        exposure: "1.3",
+        exposure: "1.0",
         "camera-orbit": "0deg 75deg 105%",
         "disable-pan": true,
         "touch-action": "pan-y",
