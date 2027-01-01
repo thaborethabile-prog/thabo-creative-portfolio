@@ -19,14 +19,14 @@ It runs automatically when the model, the Blender scripts or the workflow change
 2. Select **Thiza Blender Studio Render**.
 3. Choose **Run workflow**, pick the branch, then confirm.
 
-Open the completed run and download the artifact named `thiza-blender-studio-[run number]`.
+Open the completed run and download the artifact named `thiza-enhanced-model-[run number]`.
 
 The artifact contains:
 
 - `thiza-blender-studio.blend` — editable Blender scene with the imported original, conservative micro-surface treatment, portrait camera and warm/teal studio lights.
-- `thiza-studio-preview.png` — rendered preview image.
+- `thiza-studio-preview.png` — rendered preview image.\n- `thiza-enhanced.glb` — web-ready model with the original colour texture and supported Principled material refinements; the website's interactive portrait loads this file.
 
-GitHub Actions installs Blender 4.5 LTS from the pinned, hash-checked `bpy` package in `requirements.txt`, builds the scene, renders the preview, and keeps both outputs as an artifact for 14 days. No repository secret is required.
+GitHub Actions installs Blender 4.5 LTS from the pinned, hash-checked `bpy` package in `requirements.txt`, builds the scene, exports the separate website GLB, renders the preview, commits the generated GLB into `public/models/`, and keeps the Blender project and preview as an artifact for 14 days. No repository secret is required.
 
 Do not switch to Ubuntu's `blender` apt package: it is built without OpenImageDenoise, so the render fails.
 
@@ -41,7 +41,7 @@ python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
 python tools/blender/render_preview.py -- public/models/thiza-blender-studio.blend public/models/thiza-studio-preview.png
 ```
 
-The scripts do not overwrite `thiza.gltf` and do not replace the live website model. Review the render before considering any export for production.
+The scripts do not overwrite `thiza.gltf`. The workflow exports a separate `thiza-enhanced.glb` for the interactive website model.
 
 ## Next modelling pass
 
