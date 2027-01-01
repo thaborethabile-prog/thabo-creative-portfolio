@@ -81,7 +81,7 @@ for obj in meshes:
 # Compute model bounds for camera and studio lights.
 corners = [obj.matrix_world @ Vector(corner) for obj in meshes for corner in obj.bound_box]
 minimum = Vector((min(v.x for v in corners), min(v.y for v in corners), min(v.z for v in corners)))
-maximum = Vector((max(v.x for v for v in corners), max(v.y for v in corners), max(v.z for v in corners)))
+maximum = Vector((max(v.x for v in corners), max(v.y for v in corners), max(v.z for v in corners)))
 centre = (minimum + maximum) * 0.5
 height = max(maximum.z - minimum.z, 1.0)
 width = max(maximum.x - minimum.x, 0.5)
