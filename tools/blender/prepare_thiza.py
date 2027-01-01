@@ -1,72 +1,101 @@
-"""Prepare a non-destructive Blender studio scene for the Thiza GLTF portrait.
+"""Build a non-destructive Blender studio project for the Thiza GLTF portrait.
 
-Run from Blender's Scripting workspace after opening this file, or use:
-blender --background --python prepare_thiza.py -- /path/to/thiza.gltf
+Usage:
+  blender --background --python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
 
-The script preserves the imported mesh and its texture. It does not pretend to
-separate facial features from a single combined mesh; that requires manual
-retopology/material masks or the original editable source.
+The imported mesh and original colour texture are preserved. The current source
+has one mesh primitive, one material and one embedded 2048px colour texture.
+Consequently, subtle surface refinements affect the whole character; they do
+not pretend to isolate skin, eyes, hair or clothing. The script saves a .blend
+and a PNG preview, and never overwrites the website's source GLTF.
 """
 import bpy
-import math
 import sys
 from pathlib import Path
 from mathutils import Vector
 
-def arg_path():
-    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    if args:
-        return Path(args[0]).expanduser().resolve()
-    return Path(bpy.path.abspath("//public/models/thiza.gltf"))
-
-source = arg_path()
+args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+source = Path(args[0]).expanduser().resolve() if args else Path("public/models/thiza.gltf").resolve()
 if not source.exists():
-    raise FileNotFoundError(f"Could not find the model: {source}")
+    raise FileNotFoundError(f"Model not found: {source}")
 
-# Start with a clean scene, then import the original model unchanged.
+# Clean scene and import the original asset.
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
 bpy.ops.import_scene.gltf(filepath=str(source))
-
-meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
 if not meshes:
-    raise RuntimeError("The GLTF imported, but no mesh objects were found.")
+    raise RuntimeError("No mesh objects were imported from the GLTF.")
 
-# Keep the imported materials/textures. Only apply conservative, non-metallic
-# surface defaults; no procedural bump is added to the combined skin/clothing mesh.
+# Preserve the original UVs and base-colour image. The model has one combined
+# primitive/material, so keep all added effects restrained and non-metallic.
 for obj in meshes:
-    for mat in obj.data.materials:
-        if not mat:
-            continue
-        mat.use_nodes = True
-        for node in mat.node_tree.nodes:
-            if node.type == "BSDF_PRINCIPLED":
-                node.inputs["Metallic"].default_value = 0.0
-                node.inputs["Roughness"].default_value = 0.78
-                if "IOR" in node.inputs:
-                    node.inputs["IOR"].default_value = 1.4
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = True
+    if not any(mod.type == "WEIGHTED_NORMAL" for mod in obj.modifiers):
+        mod = obj.modifiers.new("Gentle weighted normals", "WEIGHTED_NORMAL")
+        mod.keep_sharp = True
+        mod.weight = 35
 
-# Calculate bounds and aim a portrait camera at the model's centre.
+    for material in obj.data.materials:
+        if not material:
+            continue
+        material.use_nodes = True
+        nodes = material.node_tree.nodes
+        links = material.node_tree.links
+        principled = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if principled is None:
+            continue
+
+        principled.inputs["Metallic"].default_value = 0.0
+        principled.inputs["Roughness"].default_value = 0.76
+        if "IOR" in principled.inputs:
+            principled.inputs["IOR"].default_value = 1.4
+        # A very small subsurface contribution softens the unified surface.
+        # It is intentionally conservative because fabric shares this material.
+        if "Subsurface Weight" in principled.inputs:
+            principled.inputs["Subsurface Weight"].default_value = 0.018
+        elif "Subsurface" in principled.inputs:
+            principled.inputs["Subsurface"].default_value = 0.018
+
+        # Add restrained micro-surface relief for close-up studio renders.
+        # Keep the colour texture and UV mapping untouched.
+        noise = nodes.new("ShaderNodeTexNoise")
+        noise.name = "Thiza subtle micro texture"
+        noise.label = "Subtle micro-surface"
+        noise.inputs["Scale"].default_value = 185.0
+        noise.inputs["Detail"].default_value = 2.0
+        noise.inputs["Roughness"].default_value = 0.68
+
+        bump = nodes.new("ShaderNodeBump")
+        bump.name = "Thiza micro relief"
+        bump.inputs["Strength"].default_value = 0.035
+        bump.inputs["Distance"].default_value = 0.004
+        links.new(noise.outputs["Fac"], bump.inputs["Height"])
+        links.new(bump.outputs["Normal"], principled.inputs["Normal"])
+
+        # Keep roughness variation subtle and avoid a uniformly plastic finish.
+        rough = nodes.new("ShaderNodeMapRange")
+        rough.name = "Thiza roughness variation"
+        rough.inputs["From Min"].default_value = 0.0
+        rough.inputs["From Max"].default_value = 1.0
+        rough.inputs["To Min"].default_value = 0.70
+        rough.inputs["To Max"].default_value = 0.83
+        links.new(noise.outputs["Fac"], rough.inputs["Value"])
+        links.new(rough.outputs["Result"], principled.inputs["Roughness"])
+
+# Compute model bounds for camera and studio lights.
 corners = [obj.matrix_world @ Vector(corner) for obj in meshes for corner in obj.bound_box]
 minimum = Vector((min(v.x for v in corners), min(v.y for v in corners), min(v.z for v in corners)))
 maximum = Vector((max(v.x for v in corners), max(v.y for v in corners), max(v.z for v in corners)))
 centre = (minimum + maximum) * 0.5
 height = max(maximum.z - minimum.z, 1.0)
 width = max(maximum.x - minimum.x, 0.5)
-depth = max(maximum.y - minimum.y, 0.5)
 
 def aim(obj, point):
     obj.rotation_euler = (Vector(point) - obj.location).to_track_quat("-Z", "Y").to_euler()
 
-# Camera faces the model from its front (GLTF forward is commonly +Y).
-bpy.ops.object.camera_add(location=(centre.x + width * 0.12, centre.y - height * 2.8, centre.z + height * 0.08))
-camera = bpy.context.object
-camera.name = "THIZA_Portrait_Camera"
-aim(camera, centre)
-camera.data.lens = 58
-bpy.context.scene.camera = camera
-
-def area_light(name, location, target, energy, size, color):
+def area_light(name, location, energy, size, color):
     data = bpy.data.lights.new(name=name, type="AREA")
     data.energy = energy
     data.shape = "DISK"
@@ -75,29 +104,35 @@ def area_light(name, location, target, energy, size, color):
     obj = bpy.data.objects.new(name, data)
     bpy.context.collection.objects.link(obj)
     obj.location = location
-    aim(obj, target)
-    return obj
+    aim(obj, centre)
 
-# Soft warm key, cool rim and gentle neutral fill.
-area_light("THIZA_Warm_Key", (centre.x - width * 1.5, centre.y - height * 1.0, centre.z + height * 0.8), centre, 900, height * 0.85, (1.0, 0.72, 0.48))
-area_light("THIZA_Teal_Rim", (centre.x + width * 1.4, centre.y + height * 0.35, centre.z + height * 0.55), centre, 1100, height * 0.75, (0.35, 0.72, 0.78))
-area_light("THIZA_Soft_Fill", (centre.x + width * 0.2, centre.y - height * 1.8, centre.z + height * 0.05), centre, 260, height * 1.4, (0.72, 0.82, 1.0))
+# Portrait camera and cinematic three-point lighting.
+bpy.ops.object.camera_add(location=(centre.x + width * 0.10, centre.y - height * 2.8, centre.z + height * 0.06))
+camera = bpy.context.object
+camera.name = "THIZA_Portrait_Camera"
+aim(camera, centre)
+camera.data.lens = 58
+bpy.context.scene.camera = camera
+
+area_light("THIZA_Warm_Key", (centre.x - width * 1.5, centre.y - height * 1.0, centre.z + height * 0.8), 850, height * 0.85, (1.0, 0.72, 0.48))
+area_light("THIZA_Teal_Rim", (centre.x + width * 1.4, centre.y + height * 0.35, centre.z + height * 0.55), 1050, height * 0.75, (0.35, 0.72, 0.78))
+area_light("THIZA_Soft_Fill", (centre.x + width * 0.2, centre.y - height * 1.8, centre.z + height * 0.05), 240, height * 1.4, (0.72, 0.82, 1.0))
 
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 48
+scene.cycles.samples = 64
 scene.render.resolution_x = 1200
 scene.render.resolution_y = 1200
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.filepath = str(source.with_name("thiza-studio-preview.png"))
 scene.view_settings.view_transform = "AgX"
-scene.world.color = (0.035, 0.035, 0.035)
+scene.world.color = (0.025, 0.03, 0.04)
+scene.render.film_transparent = False
 
-# Save a working .blend beside the source model, leaving the original GLTF untouched.
 blend_path = source.with_name("thiza-blender-studio.blend")
 bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
-print(f"Prepared Blender scene: {blend_path}")
-print(f"Render preview path: {scene.render.filepath}")
-print(f"Imported mesh objects: {len(meshes)}")
-print("Note: the current asset has combined geometry/materials; facial/hair/clothing separation requires editable source geometry or manual mesh work.")
+print(f"Blender project saved: {blend_path}")
+print(f"Render preview will be saved to: {scene.render.filepath}")
+print(f"Mesh objects: {len(meshes)}; total mesh primitives imported as objects.")
+print("The original GLTF was not modified. Feature-specific edits require separating the combined mesh.")
