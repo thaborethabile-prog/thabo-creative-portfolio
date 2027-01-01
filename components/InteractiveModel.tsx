@@ -18,7 +18,7 @@ export default function InteractiveModel() {
         strategy="afterInteractive"
       />
       {createElement("model-viewer", {
-        src: "/models/thiza-enhanced.glb",
+        src: "/models/thiza.gltf",
         alt: "Interactive 3D self-portrait of Thabo Raliile",
         "camera-controls": true,
         "auto-rotate": autoRotate ? true : undefined,
