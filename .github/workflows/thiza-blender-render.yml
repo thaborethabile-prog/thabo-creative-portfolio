@@ -65,6 +65,9 @@ jobs:
       - name: Generate UV-masked skin microdetail maps
         run: python tools/blender/enhance_skin_maps.py
 
+      - name: Generate close-cropped hair microdetail maps
+        run: python tools/blender/enhance_hair_maps.py
+
       - name: Commit generated website model
         if: github.event_name != 'pull_request'
         run: |
