@@ -97,7 +97,7 @@ if bsdf is None:
     raise RuntimeError("Principled shader missing")
 
 # Combine hair relief with the existing skin normal texture when available.
-old_normal = nodes.get("THIZA_Skin_MicroNormal")
+old_normal = nodes.get("THIZA_Skin_Normal_Texture")
 if old_normal and old_normal.image:
     base_normal = np.asarray(old_normal.image.pixels[:], dtype=np.float32).reshape((size, size, 4))[:, :, :3]
     base_vec = base_normal * 2.0 - 1.0
@@ -124,7 +124,7 @@ normal_tex.name = "THIZA_Hair_Normal_Texture"
 normal_tex.label = "Close-cropped hair microtexture"
 normal_tex.image = normal_img
 normal_map = nodes.new("ShaderNodeNormalMap")
-normal_map.inputs["Strength"].default_value = 0.22
+normal_map.inputs["Strength"].default_value = 0.10
 links.new(normal_tex.outputs["Color"], normal_map.inputs["Color"])
 links.new(normal_map.outputs["Normal"], bsdf.inputs["Normal"])
 
@@ -135,7 +135,7 @@ if rough_node and rough_node.image:
     rough = rough_px[:,:,0]
 else:
     rough = np.full((size,size),0.78,dtype=np.float32)
-rough = rough * (1-mask) + 0.90 * mask
+rough = rough * (1-mask) + 0.88 * mask
 rough_rgba = np.stack((rough,rough,rough,np.ones_like(rough)),axis=-1)
 rough_img = bpy.data.images.new("THIZA_Hair_Crop_Roughness", size, size, alpha=True)
 rough_img.pixels.foreach_set(rough_rgba.ravel())
@@ -147,23 +147,9 @@ rough_tex.label = "Matte close-cropped hair (skin roughness preserved)"
 rough_tex.image = rough_img
 links.new(rough_tex.outputs["Color"], bsdf.inputs["Roughness"])
 
-# Give the close crop a visible, restrained base-colour signature: tiny
-# low-contrast follicle/stubble variation, limited strictly to scalp UVs.
-base_tex = next((n for n in nodes if n.type == "TEX_IMAGE" and n.image
-                 and n.image != normal_img and n.image != rough_img
-                 and n.image.size[0] == size and n.image.size[1] == size
-                 and n.image.channels >= 3), None)
-if base_tex is None:
-    raise RuntimeError("Could not locate original base-colour texture")
-base_img = base_tex.image
-base_px = np.asarray(base_img.pixels[:],dtype=np.float32).reshape((size,size,4)).copy()
-stubble = np.clip(0.985 + noise * 0.010 + mid * 0.006, 0.955, 1.015)
-# A very subtle cooler/deeper value makes the short hair read as hair
-# without changing the overall haircut silhouette or the face.
-shade = (0.965 * stubble)[:,:,None]
-base_px[:,:,:3] = base_px[:,:,:3] * (1-mask[:,:,None] + mask[:,:,None]*shade)
-base_img.pixels.foreach_set(base_px.ravel())
-base_img.pack()
+# Do not tint or replace the source base-colour texture. The scalp treatment is
+# restricted to subtle normal/roughness detail so the original skin appearance
+# and its painted colour information remain intact.
 
 bpy.ops.wm.save_as_mainfile(filepath=str(blend))
 bpy.ops.export_scene.gltf(filepath=str(glb), export_format="GLB",
