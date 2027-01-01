@@ -1,13 +1,14 @@
 """Build a non-destructive Blender studio project for the Thiza GLTF portrait.
 
 Usage:
-  blender --background --python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
+  python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
 
 The imported mesh and original colour texture are preserved. The current source
 has one mesh primitive, one material and one embedded 2048px colour texture.
 Consequently, subtle surface refinements affect the whole character; they do
 not pretend to isolate skin, eyes, hair or clothing. The script saves a .blend
-and a PNG preview, and never overwrites the website's source GLTF.
+and never overwrites the website's source GLTF. render_preview.py renders the
+PNG preview from that .blend.
 """
 import bpy
 import sys
@@ -20,8 +21,7 @@ if not source.exists():
     raise FileNotFoundError(f"Model not found: {source}")
 
 # Clean scene and import the original asset.
-bpy.ops.object.select_all(action="SELECT")
-bpy.ops.object.delete(use_global=False)
+bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(source))
 meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
 if not meshes:
@@ -107,32 +107,40 @@ def area_light(name, location, energy, size, color):
     aim(obj, centre)
 
 # Portrait camera and cinematic three-point lighting.
-bpy.ops.object.camera_add(location=(centre.x + width * 0.10, centre.y - height * 2.8, centre.z + height * 0.06))
+# This asset's face points along Blender's +Y axis (glTF -Z), so the camera and
+# lights sit on that side of the model.
+bpy.ops.object.camera_add(location=(centre.x - width * 0.10, centre.y + height * 2.8, centre.z + height * 0.06))
 camera = bpy.context.object
 camera.name = "THIZA_Portrait_Camera"
 aim(camera, centre)
 camera.data.lens = 58
 bpy.context.scene.camera = camera
 
-area_light("THIZA_Warm_Key", (centre.x - width * 1.5, centre.y - height * 1.0, centre.z + height * 0.8), 850, height * 0.85, (1.0, 0.72, 0.48))
-area_light("THIZA_Teal_Rim", (centre.x + width * 1.4, centre.y + height * 0.35, centre.z + height * 0.55), 1050, height * 0.75, (0.35, 0.72, 0.78))
-area_light("THIZA_Soft_Fill", (centre.x + width * 0.2, centre.y - height * 1.8, centre.z + height * 0.05), 240, height * 1.4, (0.72, 0.82, 1.0))
+area_light("THIZA_Warm_Key", (centre.x + width * 1.5, centre.y + height * 1.0, centre.z + height * 0.8), 170, height * 0.85, (1.0, 0.72, 0.48))
+area_light("THIZA_Teal_Rim", (centre.x - width * 1.4, centre.y - height * 0.35, centre.z + height * 0.55), 210, height * 0.75, (0.35, 0.72, 0.78))
+area_light("THIZA_Soft_Fill", (centre.x - width * 0.2, centre.y + height * 1.8, centre.z + height * 0.05), 48, height * 1.4, (0.72, 0.82, 1.0))
 
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.samples = 64
+scene.cycles.device = "CPU"
+scene.cycles.use_denoising = True
+scene.cycles.denoiser = "OPENIMAGEDENOISE"
 scene.render.resolution_x = 1200
 scene.render.resolution_y = 1200
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
-scene.render.filepath = str(source.with_name("thiza-studio-preview.png"))
+scene.render.filepath = "//thiza-studio-preview.png"  # beside the .blend
 scene.view_settings.view_transform = "AgX"
-scene.world.color = (0.025, 0.03, 0.04)
+# An empty file has no world, and a world's colour is set on its Background node.
+scene.world = bpy.data.worlds.new("THIZA_Studio_World")
+scene.world.use_nodes = True
+background = scene.world.node_tree.nodes["Background"]
+background.inputs["Color"].default_value = (0.025, 0.03, 0.04, 1.0)
 scene.render.film_transparent = False
 
 blend_path = source.with_name("thiza-blender-studio.blend")
 bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
 print(f"Blender project saved: {blend_path}")
-print(f"Render preview will be saved to: {scene.render.filepath}")
-print(f"Mesh objects: {len(meshes)}; total mesh primitives imported as objects.")
+print(f"Mesh objects imported: {len(meshes)}")
 print("The original GLTF was not modified. Feature-specific edits require separating the combined mesh.")

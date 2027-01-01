@@ -13,30 +13,35 @@ This means the likeness and original colour texture can be preserved, while glob
 
 The repository includes a cloud workflow at `.github/workflows/thiza-blender-render.yml`.
 
-It runs automatically when the relevant model or Blender preparation files change in a pull request targeting `main`. You can also start it manually:
+It runs automatically when the model, the Blender scripts or the workflow change in a pull request targeting `main`. Once the workflow file is on `main`, you can also start it manually:
 
 1. Open the repository's **Actions** tab.
 2. Select **Thiza Blender Studio Render**.
-3. Choose **Run workflow**, then confirm.
-4. Open the completed run and download the artifact named `thiza-blender-studio-[run number]`.
+3. Choose **Run workflow**, pick the branch, then confirm.
+
+Open the completed run and download the artifact named `thiza-blender-studio-[run number]`.
 
 The artifact contains:
 
 - `thiza-blender-studio.blend` — editable Blender scene with the imported original, conservative micro-surface treatment, portrait camera and warm/teal studio lights.
 - `thiza-studio-preview.png` — rendered preview image.
 
-GitHub Actions installs Blender on a temporary Ubuntu runner, builds the scene, renders frame 1, and stores both outputs as an artifact for 14 days. No Blender installation or repository secret is required.
+GitHub Actions installs Blender 4.5 LTS from the pinned, hash-checked `bpy` package in `requirements.txt`, builds the scene, renders the preview, and keeps both outputs as an artifact for 14 days. No repository secret is required.
+
+Do not switch to Ubuntu's `blender` apt package: it is built without OpenImageDenoise, so the render fails.
 
 ## Prepare locally (optional)
 
-Use Blender 4.x with the glTF 2.0 importer enabled (included by default). From the repository root, run:
+You need Python 3.11. The requirements file is locked to Linux x86_64; on Windows or macOS, install the same version with `pip install bpy==4.5.18` where a wheel is available. From the repository root:
 
 ```bash
-blender --background --python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
-blender --background thiza-blender-studio.blend --render-frame 1
+python -m pip install --require-hashes -r tools/blender/requirements.txt
+python tools/blender/check_env.py
+python tools/blender/prepare_thiza.py -- public/models/thiza.gltf
+python tools/blender/render_preview.py -- public/models/thiza-blender-studio.blend public/models/thiza-studio-preview.png
 ```
 
-The script does not overwrite `thiza.gltf` and does not automatically replace the live website model. Review the render before considering any export for production.
+The scripts do not overwrite `thiza.gltf` and do not replace the live website model. Review the render before considering any export for production.
 
 ## Next modelling pass
 
