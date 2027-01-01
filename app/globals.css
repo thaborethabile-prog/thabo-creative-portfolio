@@ -1047,3 +1047,27 @@ a.project-arrow:hover{color:var(--acid)}
 @media(prefers-reduced-motion:reduce){
   .hero-visual:before{animation:none}
 }
+
+
+/* Free PBR refinement for the interactive portrait.
+   The model's original texture and geometry remain untouched. */
+.hero-visual model-viewer{
+  filter:
+    drop-shadow(0 24px 34px rgba(0,0,0,.28))
+    drop-shadow(0 0 20px rgba(25,166,164,.09));
+  transition:filter .35s ease;
+}
+.hero-visual:before{
+  background:
+    radial-gradient(ellipse at 38% 34%,rgba(255,190,112,.30),transparent 37%),
+    radial-gradient(ellipse at 76% 53%,rgba(31,190,184,.28),transparent 55%),
+    radial-gradient(ellipse at 52% 88%,rgba(0,0,0,.28),transparent 58%);
+}
+@media(max-width:800px){
+  .hero-visual model-viewer{
+    filter:drop-shadow(0 16px 24px rgba(0,0,0,.3));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual model-viewer{transition:none}
+}
