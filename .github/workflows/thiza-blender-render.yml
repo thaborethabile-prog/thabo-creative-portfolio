@@ -2,6 +2,13 @@ name: Thiza Blender Studio Render
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "public/models/thiza.gltf"
+      - "tools/blender/**"
+      - ".github/workflows/thiza-blender-render.yml"
   pull_request:
     branches:
       - main
